@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#0b0f14"/>
+  <rect x="24" y="24" width="912" height="492" rx="12" fill="#111722" stroke="#1f2937" stroke-width="1.5"/>
+
+  <text x="56" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#60a5fa" letter-spacing="1.2">ENTERPRISE AI CRM · HUMAN-IN-THE-LOOP ORCHESTRATOR</text>
+  <text x="56" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#f3f4f6">Supervised WhatsApp LLM Pipeline &amp; WebSocket Review</text>
+  <text x="56" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#9ca3af">Pre-inference security classification, confidence gating, and real-time operator approval queues</text>
+
+  <rect x="56" y="182" width="250" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="76" y="202" width="142" height="24" rx="4" fill="#451a03" stroke="#b45309" stroke-width="1"/>
+  <text x="147" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#fcd34d" text-anchor="middle">SECURITY SENTINEL</text>
+  <text x="76" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">Inbound Pre-Scan</text>
+  <text x="76" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• FastAPI Webhook Entry</text>
+  <text x="76" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Restricted Topic Gate</text>
+  <text x="76" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Zero-Echo Policy Guard</text>
+  <text x="76" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• SecurityAudit Persistence</text>
+  <text x="76" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#fbbf24">in_scope / out_of_scope</text>
+
+  <path d="M 316 300 L 348 300" stroke="#3b82f6" stroke-width="2"/>
+  <polygon points="354,300 344,295 344,305" fill="#3b82f6"/>
+
+  <rect x="358" y="182" width="244" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="378" y="202" width="144" height="24" rx="4" fill="#172554" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="450" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#93c5fd" text-anchor="middle">LLM ORCHESTRATOR</text>
+  <text x="378" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">Intent &amp; Inference</text>
+  <text x="378" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Dynamic Intent Rules</text>
+  <text x="378" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Local / Cloud LLMs</text>
+  <text x="378" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Confidence Scoring</text>
+  <text x="378" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Hybrid DB + Env Config</text>
+  <text x="378" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#60a5fa">FastAPI · SQLAlchemy</text>
+
+  <path d="M 612 300 L 644 300" stroke="#3b82f6" stroke-width="2"/>
+  <polygon points="650,300 640,295 640,305" fill="#3b82f6"/>
+
+  <rect x="654" y="182" width="250" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="674" y="202" width="146" height="24" rx="4" fill="#064e3b" stroke="#047857" stroke-width="1"/>
+  <text x="747" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#6ee7b7" text-anchor="middle">HITL WORKBENCH</text>
+  <text x="674" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">Operator Console</text>
+  <text x="674" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Real-Time WebSockets</text>
+  <text x="674" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Approve / Edit / Reject</text>
+  <text x="674" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• UUID Idempotency Keys</text>
+  <text x="674" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Prometheus /metrics</text>
+  <text x="674" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#34d399">React · Tailwind · Docker</text>
+
+  <rect x="56" y="446" width="848" height="40" rx="6" fill="#0b0f14" stroke="#1f2937" stroke-width="1"/>
+  <text x="76" y="471" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">VERIFICATION: <tspan fill="#e5e7eb">pytest unit suites (guardrails, zero-echo, endpoints) + Playwright E2E + Docker Compose</tspan></text>
+</svg>

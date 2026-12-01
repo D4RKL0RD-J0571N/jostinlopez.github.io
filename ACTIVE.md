@@ -4,19 +4,22 @@
 
 ---
 
-## Session — 2026-11-03 06:44
-**Role:** FIXER
-**Task:** FIX-001 (Resolve Playwright Runner Incompatibility on GitHub Actions CI)
+## Session — 2026-12-01 13:46
+**Role:** ARCHITECT / BUILDER
+**Task:** V3-001 (`specs/PORTFOLIO_V3_REFACTOR.md`) — Professional Portfolio, Career & Dual-Track CV Refactor
 **Status:** Done
 
 ### Steps
-- [x] Pin runner to `runs-on: ubuntu-24.04` in `.github/workflows/ci.yml`.
-- [x] Narrow Playwright install to `chromium` with `--with-deps`.
-- [x] Add `continue-on-error: true` to the Playwright install step.
-- [x] Log to `audit/CHANGELOG.md`.
+- [x] Audit `portfolio-site` codebase, baseline lint/vitest/build, and all public 2026 GitHub repositories.
+- [x] Author `specs/PORTFOLIO_V3_REFACTOR.md` and `ADR-003` in `audit/DECISIONS.md`.
+- [x] Fetch verified UI screenshots from flagship repositories into `public/assets/projects/` and create bespoke architectural SVG diagrams.
+- [x] Diagnose Windows drive-letter casing nuance for Vitest (`D:/`) and update `package.json` + unit/E2E tests.
+- [x] Refactor theme, layout, components, i18n (`en`/`es`), `projects.json`, `timeline.json`, and `constants.js`.
+- [x] Generate dual-track PDF CVs (`resume-software-ai.pdf`, `resume-operations-erp.pdf`, `resume.pdf`) and Markdown equivalents.
+- [x] Verify `npm run lint`, `npx vitest run`, `npm run build`, Playwright visual verification, and log to `audit/CHANGELOG.md`.
 
 ### Blockers
 None
 
-## Session End — 2026-11-03 06:45
-**Completed:** GitHub Actions CI workflow updated to officially supported Ubuntu 24.04 LTS.
+## Session End — 2026-12-01 13:46
+**Completed:** Full V3 portfolio redesign, authentic career/project sync (including ClearDock, OpsFlow 360, RADAR, Mod Localization Workbench, Lumina, Fulcrum, La Mente del Guerrero, Enterprise AI CRM, The Vault, NebulaView), and dual-track CV generation.

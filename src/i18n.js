@@ -15,7 +15,7 @@ i18n
             es: { translation: es }
         },
         fallbackLng: 'en',
-        debug: true, // Set to false in production
+        debug: false,
         interpolation: {
             escapeValue: false // not needed for react as it escapes by default
         },

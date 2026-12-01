@@ -1,38 +1,38 @@
 {
     "color-bg": {
-        "value": "#0f172a"
+        "value": "#0b0f14"
     },
     "color-card": {
-        "value": "#1e293b"
+        "value": "#111722"
     },
     "color-text-primary": {
-        "value": "#f1f5f9"
+        "value": "#f3f4f6"
     },
     "color-text-secondary": {
-        "value": "#94a3b8"
+        "value": "#9ca3af"
     },
     "color-accent": {
-        "value": "#2dd4bf"
+        "value": "#3b82f6"
     },
     "color-accent-glow": {
-        "value": "rgba(45, 212, 191, 0.2)"
+        "value": "rgba(59, 130, 246, 0.14)"
     },
     "font-sans": {
-        "value": "'Inter', system-ui, sans-serif"
+        "value": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
     },
     "font-mono": {
-        "value": "'Fira Code', monospace"
+        "value": "'IBM Plex Mono', ui-monospace, monospace"
     },
     "duration-fast": {
-        "value": "200ms"
+        "value": "150ms"
     },
     "duration-normal": {
-        "value": "500ms"
+        "value": "250ms"
     },
     "duration-slow": {
-        "value": "800ms"
+        "value": "400ms"
     },
     "easing-default": {
-        "value": "ease-out"
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)"
     }
 }

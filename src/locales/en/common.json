@@ -1,89 +1,159 @@
 {
     "nav": {
-        "about": "About Me",
+        "about": "About",
         "projects": "Projects",
-        "expertise": "Expertise",
-        "creative": "Technical Showcase",
+        "experience": "Experience",
         "contact": "Contact",
-        "editMode": "Edit Mode",
         "privacy": "Privacy Policy",
-        "terms": "Terms of Service"
+        "terms": "Terms of Service",
+        "toggleLang": "Switch language"
     },
     "hero": {
-        "name": "Jostin López (J0571N)",
-        "titles": [
-            "Systems & Game Architect",
-            "Backend & Operations Automation",
-            "Full-Stack Web Engineer"
-        ],
-        "subtitle": "Engineering enterprise operations automation engines, decoupled modular architectures in C#/Unity, and high-performance data-driven web applications.",
+        "location": "San José, Costa Rica (GMT-6) · Remote / Hybrid",
+        "name": "Jostin López",
+        "role": "Software & Operations Automation Engineer",
+        "headline": "Deterministic business software, ERP automation, and human-supervised AI systems.",
+        "subtitle": "Combining full-stack engineering in TypeScript/React, C#/.NET 9, and Python/FastAPI with hands-on SAP S/4HANA & EWM inventory operations. I turn manual purchasing, customs, and compliance bottlenecks into tested, maintainable software.",
         "ctaPrimary": "Explore Projects",
-        "ctaSecondary": "Download Resume",
-        "scroll": "Scroll"
-    },
-    "about": {
-        "heading": "About Me",
-        "content": "I am a software engineer and systems architect focused on building robust, modular, and high-impact technical solutions. My experience spans building 3-way supply chain reconciliation & audit copilot engines for complex enterprise operations (ReconcileAI), orchestrating AI agent pipelines with deterministic guardrails and Human-in-the-Loop oversight, and designing decoupled game architectures (Pure C# Domain, Service Locator, Event Bus, and custom editor tooling in Unity 6). I prioritize Spec-Driven Development (SDD), isolated unit testing, and operational observability.",
-        "skills": {
-            "engineering": "Software Architecture",
-            "ai": "Operations & AI Backend",
-            "games": "Game Systems",
-            "systems": "Modern Web Systems"
-        },
-        "techDetails": {
-            "engineering": "Clean Arch, SDD, IoC Patterns",
-            "ai": "Python, FastAPI, Streamlit, Local LLMs",
-            "games": "C#, Unity 6, HLSL, ScriptableObjects",
-            "systems": "React 19, TypeScript, Next.js, Tailwind"
-        },
-        "systemStatus": {
-            "online": "System_Online",
-            "ready": "Ready for Production"
+        "ctaSecondary": "Download CV",
+        "highlights": {
+            "stack": "TypeScript · C# .NET 9 · Python",
+            "domain": "SAP S/4HANA & EWM Workflows",
+            "ai": "Guardrails & HITL Orchestration"
         }
     },
+    "about": {
+        "heading": "Background & Technical Stack",
+        "lead": "Software developer grounded in real enterprise inventory and technical support operations.",
+        "p1": "Currently working as an Inventory Analyst at Tiendas Ekono (San José, Costa Rica), I work daily with SAP S/4HANA and Embedded EWM receiving workflows, customs documentation, and multi-source inventory reconciliations.",
+        "p2": "Independently, I design and ship full-stack web apps, .NET 9 desktop tools, OpenXML workbook processors, and guardrail-enforced LLM applications with automated tests and strict domain separation. Every supply-chain project on my GitHub is an independent open-source system built with synthetic demo data—not an employer-deployed tool.",
+        "stackHeading": "Core Technical Stack",
+        "groups": [
+            {
+                "title": "Languages",
+                "items": "TypeScript, C#, Python, JavaScript, SQL, HTML5, CSS3"
+            },
+            {
+                "title": "Frontend & Desktop",
+                "items": "React 19, Next.js 14, Vite, Tailwind CSS, WPF/MVVM (.NET 9), Dockview, Tauri v2, PWA"
+            },
+            {
+                "title": "Backend & Data",
+                "items": ".NET 9 (Clean Architecture), FastAPI, Express, Node.js, SQLite WAL/FTS5, PostgreSQL, Supabase RLS, Docker"
+            },
+            {
+                "title": "Data Pipelines & ERP",
+                "items": "DocumentFormat.OpenXml, SheetJS, ExcelJS, JSZip, SHA-256 checks, SAP GUI 7.00 (ME80FN, SE16N, MB51, 101/641)"
+            },
+            {
+                "title": "Applied AI & Tooling",
+                "items": "Ollama, LM Studio, MCP (stdio), deterministic compliance guardrails, regex PII redaction, HITL queues, Qdrant"
+            },
+            {
+                "title": "Testing & Delivery",
+                "items": "xUnit, pytest, Vitest, Node test runner, Playwright E2E, GitHub Actions CI, reproducible releases"
+            }
+        ]
+    },
     "projects": {
-        "featured": "Featured Projects",
-        "index": "Project Index",
+        "heading": "Selected Engineering Projects",
+        "subtitle": "Production-structured open-source repositories with automated tests, CI workflows, and clean domain separation.",
+        "additionalHeading": "Additional Engineering Repositories",
         "categories": {
-            "all": "All Projects",
-            "operations": "Operations & Backend",
-            "games": "Systems & Game Dev",
-            "web": "Web & Tools"
+            "all": "All",
+            "operations": "Operations & ERP",
+            "ai": "Applied AI & Tooling",
+            "fullstack": "Full-Stack & Desktop"
         },
-        "viewCode": "View Code",
-        "details": "Details",
-        "metrics": "Key Technical Impact",
+        "viewCode": "Source Code",
+        "viewRelease": "Release",
+        "details": "Architecture & Details",
+        "metrics": "Key Engineering Details",
+        "previewPrimary": "Primary View",
+        "previewSecondary": "Detail View",
         "modal": {
-            "close": "Close",
-            "techStack": "Tech Stack",
+            "close": "Close modal",
+            "techStack": "Technologies",
             "liveDemo": "Live Demo"
         }
     },
-    "timeline": { "title": "Engineering & Architecture Milestones" }, "gallery": {
-        "title": "Technical Showcase & Architecture",
-        "subtitle": "Dataflows, system blueprints, and engine mechanics in action.",
-        "disclaimer": "Technical showcase of production architectures built with C#, Python, React, and Unity."
+    "experience": {
+        "heading": "Experience & Education",
+        "subtitle": "Paid operational and technical support career paired with independent software engineering.",
+        "workHeading": "Work Experience",
+        "educationHeading": "Education & Technical Training",
+        "languagesHeading": "Languages",
+        "currentBadge": "Current",
+        "education": [
+            {
+                "title": "Computer Systems Engineering (University Coursework, Paused)",
+                "institution": "Universidad Fidélitas",
+                "detail": "Completed undergraduate coursework toward degree; no completed university degree."
+            },
+            {
+                "title": "Animation & Visual Design (University Coursework, Incomplete)",
+                "institution": "Universidad LCI Veritas",
+                "detail": "Additional undergraduate studies in visual design and 2D/3D production."
+            },
+            {
+                "title": "CCNAv7: Introduction to Networks (Coursework)",
+                "institution": "Cisco Networking Academy",
+                "detail": "TCP/IP, IPv4/IPv6, OSI Model, routing and switching fundamentals, and network troubleshooting."
+            }
+        ],
+        "languages": [
+            {
+                "name": "Spanish",
+                "level": "Native"
+            },
+            {
+                "name": "English",
+                "level": "C1 Reading, Writing & Listening · Basic/Developing Spoken (proficient in technical docs and async collaboration)"
+            }
+        ]
     },
     "contact": {
-        "heading": "Get in Touch",
-        "message": "Open to high-impact engineering roles, architecture consulting, or complex projects across game development, backend automation, and data pipelines. Connect directly via email or LinkedIn.",
-        "emailLabel": "Send an email",
-        "emailAction": "Click to copy email",
-        "resumeLabel": "Resume",
-        "resumeAction": "Download PDF Version",
+        "heading": "Contact & CV",
+        "message": "Open to remote or hybrid roles in Software Engineering (Full-Stack / Desktop / Applied AI) and Operations & ERP Automation.",
+        "emailLabel": "Direct Email",
+        "emailCopy": "Copy email address",
+        "emailCopied": "Copied",
+        "openMail": "Compose email",
+        "cvHeading": "Tailored Resume / CV Tracks",
+        "cvSubtext": "Select the CV version aligned with your hiring focus (full contact details included in PDF).",
+        "cvSoftware": {
+            "title": "Software & Applied AI CV",
+            "subtitle": "TypeScript/React, C#/.NET 9, Python/FastAPI, MCP & Guardrails",
+            "preview": "Preview",
+            "download": "Download PDF"
+        },
+        "cvOperations": {
+            "title": "Operations & ERP Automation CV",
+            "subtitle": "SAP S/4HANA & EWM workflows, 3-Way Reconciliation & Excel/OpenXML",
+            "preview": "Preview",
+            "download": "Download PDF"
+        },
         "form": {
+            "heading": "Send a Message",
             "name": "Name",
+            "namePlaceholder": "Your name",
             "email": "Email Address",
+            "emailPlaceholder": "you@company.com",
             "message": "Message",
-            "send": "Send Message"
+            "messagePlaceholder": "Role, project scope, or inquiry...",
+            "send": "Send Message",
+            "sending": "Sending...",
+            "sent": "Message sent successfully!",
+            "mailtoHint": "Submitting opens your default email client pre-addressed to jostinlopezsobalbarro@gmail.com.",
+            "mailtoLaunched": "Opened your email client with your message draft.",
+            "error": "Unable to send right now. Please email jostinlopezsobalbarro@gmail.com directly."
         }
     },
     "footer": {
-        "text": "Jostin López. Built with React 19, TailwindCSS, and Framer Motion."
+        "text": "Jostin López · San José, Costa Rica · Built with React, Vite & Tailwind CSS."
     },
     "legal": {
-        "privacy": "Privacy Policy\n\n1. Overview\nThis portfolio website does not collect personal data, track user analytics, or share data with third parties. Any inquiry submitted through the contact form is used solely for direct professional communication.\n\n2. External Links\nThis site links to external platforms (GitHub, LinkedIn). We are not responsible for the privacy policies of third-party platforms.",
-        "terms": "Terms of Service\n\n1. Intellectual Property\nAll original technical designs, architectures, and source code are the intellectual property of Jostin López unless otherwise specified.\n\n2. Disclaimer\nContent displayed in this portfolio serves as technical documentation, engineering prototypes, and professional work."
+        "privacy": "Privacy Policy\n\n1. Overview\nThis portfolio website does not use tracking cookies, behavioral analytics, or third-party data brokers. Any message submitted via a configured contact endpoint or mailto link is used solely for direct professional communication.\n\n2. External Links\nLinks to GitHub, LinkedIn, or hosted project demos are governed by their respective platforms' privacy policies.",
+        "terms": "Terms of Service\n\n1. Independent Open-Source Work\nAll public repositories showcased here are independent personal projects using synthetic or anonymized demonstration datasets and do not expose proprietary employer data or internal company systems.\n\n2. Licensing\nIndividual repositories specify their own open-source licenses (typically MIT)."
     }
 }
-

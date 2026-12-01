@@ -3,11 +3,7 @@ import { motion } from 'framer-motion';
 import { cn } from '../../lib/utils';
 
 /**
- * A reusable, accessible Card component that handles:
- * - Keyboard interactions (Enter/Space)
- * - ARIA roles for accessibility
- * - Centralized styling (bg-slate-800, border-slate-700)
- * - Hover effects and scale animations
+ * Clean, accessible surface container with optional button semantics.
  */
 export const Card = ({
     children,
@@ -21,7 +17,7 @@ export const Card = ({
     transition,
     ...props
 }) => {
-    const isClickable = !!onClick;
+    const isClickable = Boolean(onClick);
 
     const handleKeyDown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -35,16 +31,16 @@ export const Card = ({
             layoutId={layoutId}
             initial={initial}
             whileInView={whileInView}
-            whileHover={isClickable ? (whileHover || { y: -8, transition: { duration: 0.3 } }) : undefined}
+            whileHover={isClickable ? (whileHover || { y: -2, transition: { duration: 0.15 } }) : undefined}
             viewport={viewport}
             transition={transition}
-            role={isClickable ? "button" : "article"}
+            role={isClickable ? 'button' : 'article'}
             tabIndex={isClickable ? 0 : undefined}
             onClick={onClick}
             onKeyDown={isClickable ? handleKeyDown : undefined}
             className={cn(
-                "glass-card transition-all",
-                isClickable && "cursor-pointer hover:border-accent/50 hover:shadow-2xl hover:shadow-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/50",
+                'glass-card',
+                isClickable && 'cursor-pointer hover:border-accent/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60',
                 className
             )}
             {...props}

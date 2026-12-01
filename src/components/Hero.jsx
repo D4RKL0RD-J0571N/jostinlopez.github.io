@@ -1,117 +1,92 @@
-// Hero.jsx - v1.2 - Re-keyed for i18n & High-Impact Pillars
 import React from 'react';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
-import { ArrowRight, Download, MousePointer2 } from 'lucide-react';
-import { TypeAnimation } from 'react-type-animation';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, MapPin, Github, Linkedin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useContent } from '../context/ContentContext';
+import { APP_CONFIG } from '../config/constants';
 
 export default function Hero() {
-    const { t, i18n } = useTranslation();
-    const mouseX = useMotionValue(0);
-    const mouseY = useMotionValue(0);
+    const { t } = useTranslation();
+    const { globalSettings } = useContent();
 
-    const handleMouseMove = (e) => {
-        const { clientX, clientY } = e;
-        const { innerWidth, innerHeight } = window;
-        mouseX.set(clientX - innerWidth / 2);
-        mouseY.set(clientY - innerHeight / 2);
-    };
-
-    const gridX = useTransform(mouseX, [-500, 500], [10, -10]);
-    const gridY = useTransform(mouseY, [-500, 500], [10, -10]);
-    const glow1X = useTransform(mouseX, [-500, 500], [30, -30]);
-    const glow1Y = useTransform(mouseY, [-500, 500], [30, -30]);
+    const githubUrl = globalSettings?.github || APP_CONFIG.socials.github;
+    const linkedinUrl = globalSettings?.linkedin || APP_CONFIG.socials.linkedin;
 
     return (
-        <section
-            onMouseMove={handleMouseMove}
-            className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
-        >
-            {/* Background Elements - Particles/Grid */}
-            <motion.div
-                style={{ x: gridX, y: gridY }}
-                className="absolute inset-0 z-0 opacity-20"
-            >
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] pointer-events-none" />
-            </motion.div>
-
-            <div className="absolute inset-0 z-0 max-w-full overflow-hidden">
+        <section id="top" className="pt-32 pb-20 md:pt-40 md:pb-24 border-b border-bg-elevated">
+            <div className="max-w-5xl mx-auto px-6">
                 <motion.div
-                    style={{ x: glow1X, y: glow1Y }}
-                    className="absolute top-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-accent/10 rounded-full blur-[100px] animate-pulse"
-                />
-                <motion.div
-                    style={{ x: glow1X, y: glow1Y, rotate: 45 }}
-                    className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-blue-500/10 rounded-full blur-[100px] animate-pulse delay-1000"
-                />
-            </div>
-
-            <div className="container mx-auto px-6 relative z-10 text-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    transition={{ duration: 0.35 }}
+                    className="max-w-3xl"
                 >
-                    <span className="font-mono text-accent text-sm md:text-base mb-4 block tracking-wider font-semibold">
-                        {t('hero.name')}
-                    </span>
+                    <div className="inline-flex items-center gap-2 text-xs font-mono text-text-secondary mb-6">
+                        <MapPin size={14} className="text-accent shrink-0" />
+                        <span>{t('hero.location')}</span>
+                    </div>
 
-                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 text-text-primary min-h-[3.2em] md:min-h-[auto] leading-tight">
-                        <TypeAnimation
-                            key={i18n.language}
-                            sequence={[
-                                t('hero.titles.0'),
-                                2200,
-                                t('hero.titles.1'),
-                                2200,
-                                t('hero.titles.2'),
-                                2200
-                            ]}
-                            wrapper="span"
-                            speed={50}
-                            repeat={Infinity}
-                            className="bg-clip-text text-transparent bg-gradient-to-r from-text-primary via-slate-100 to-accent"
-                        />
+                    <h1
+                        className="font-extrabold tracking-tight text-text-primary leading-tight mb-3"
+                        style={{ fontSize: 'var(--h1)' }}
+                    >
+                        {t('hero.name')}
                     </h1>
 
-                    <p className="text-base sm:text-lg md:text-xl text-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed">
+                    <p className="text-lg md:text-xl font-semibold text-accent mb-5">
+                        {t('hero.role')}
+                    </p>
+
+                    <p className="text-xl md:text-2xl font-medium text-text-primary leading-snug mb-4">
+                        {t('hero.headline')}
+                    </p>
+
+                    <p className="text-base text-text-secondary leading-relaxed mb-8 max-w-2xl">
                         {t('hero.subtitle')}
                     </p>
 
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <motion.a
-                            href="#projects"
-                            whileHover={{ scale: 1.05, boxShadow: "0 0 30px var(--accent-glow)" }}
-                            whileTap={{ scale: 0.95 }}
-                            className="btn-primary"
+                    <div className="flex flex-wrap items-center gap-3 mb-10">
+                        <a href="#projects" className="btn-primary gap-2">
+                            <span>{t('hero.ctaPrimary')}</span>
+                            <ArrowRight size={16} />
+                        </a>
+                        <a href="#contact" className="btn-ghost gap-2">
+                            <Download size={16} />
+                            <span>{t('hero.ctaSecondary')}</span>
+                        </a>
+                        <a
+                            href={githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
                         >
-                            {t('hero.ctaPrimary')}
-                            <ArrowRight className="ml-2 w-5 h-5" />
-                        </motion.a>
-                        <motion.a
-                            href="resume.pdf"
-                            download="Jostin_Lopez_Resume.pdf"
-                            whileHover={{ scale: 1.05, backgroundColor: "var(--bg-surface)", borderColor: "var(--accent)", color: "var(--accent)" }}
-                            whileTap={{ scale: 0.95 }}
-                            className="btn-ghost"
+                            <Github size={16} />
+                            <span>GitHub</span>
+                        </a>
+                        <a
+                            href={linkedinUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
                         >
-                            {t('hero.ctaSecondary')}
-                            <Download className="ml-2 w-5 h-5" />
-                        </motion.a>
+                            <Linkedin size={16} />
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 pt-6 border-t border-bg-elevated">
+                        <span className="text-xs font-mono px-3 py-1.5 rounded-md bg-bg-surface border border-bg-elevated text-text-secondary">
+                            {t('hero.highlights.stack')}
+                        </span>
+                        <span className="text-xs font-mono px-3 py-1.5 rounded-md bg-bg-surface border border-bg-elevated text-text-secondary">
+                            {t('hero.highlights.domain')}
+                        </span>
+                        <span className="text-xs font-mono px-3 py-1.5 rounded-md bg-bg-surface border border-bg-elevated text-text-secondary">
+                            {t('hero.highlights.ai')}
+                        </span>
                     </div>
                 </motion.div>
             </div>
-
-            {/* Scroll indicator */}
-            <motion.div
-                className="absolute bottom-10 inset-x-0 mx-auto w-fit text-text-secondary flex flex-col items-center gap-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, y: [0, 10, 0] }}
-                transition={{ delay: 2, duration: 2, repeat: Infinity }}
-            >
-                <span className="text-xs font-mono tracking-widest uppercase opacity-70">{t('hero.scroll')}</span>
-                <MousePointer2 className="w-5 h-5 opacity-70" />
-            </motion.div>
         </section>
     );
 }

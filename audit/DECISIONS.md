@@ -77,3 +77,26 @@ Defer the implementation of `api/webhook.js` and the corresponding GitHub config
 
 ### Alternatives Considered
 - **Full Implementation**: Rejected due to the dependency on manual Vercel dashboard configuration.
+
+---
+
+## ADR-003 — Editorial Engineering Redesign & Dual-Track CV Architecture
+**Date:** 2026-12-01  
+**Status:** Accepted  
+**Decider:** Antigravity (@architect)
+
+### Context
+The V2.5 portfolio combined cyber-themed visual motifs (`J0571N` handle, pulsing background glows, simulated form success, floating CMS icon) with inflated timeline titles and outdated project records that omitted 2026 production systems (`ClearDock`, `OpsFlow 360`, `RADAR Audit & Ledger`, `Mod Localization Workbench`, `Fulcrum`, `Lumina`, `The Vault`, `La Mente del Guerrero`).
+
+### Decision
+1. Adopt a restrained, high-readability dark graphite editorial UI (`Plus Jakarta Sans` + `IBM Plex Mono`, 1px borders, no decorative glows or `TypeAnimation` gimmicks).
+2. Replace the redundant `Gallery` showcase with real repository screenshots inside project cards/modals, and reframe `Timeline` into transparent **Experience & Education** displaying paid operational/support roles alongside independent engineering work.
+3. Hide the floating CMS button from public visitors while keeping `Ctrl+Shift+E` lazy-loaded (`React.lazy`) to reduce bundle size and preserve `e2e/github-sync.spec.js`.
+4. Replace simulated contact form responses with real `mailto:` fallback when `formEndpoint` is unconfigured, and deliver dual-track PDF CVs (Software/AI vs. Operations/ERP Automation).
+
+### Consequences
+- **Positive:** Substantially stronger recruiter trust, accurate representation of public 2026 repositories, cleaner initial bundle, and full i18n parity.
+- **Negative:** Removing `gallery` from default `sectionOrder` retires the separate Technical Showcase section in favor of consolidated project cards and architecture highlights.
+
+### Alternatives Considered
+- **Content-only JSON update within cyber theme:** Rejected because the neon visuals, exaggerated titles, and redundant Gallery undermined credibility.

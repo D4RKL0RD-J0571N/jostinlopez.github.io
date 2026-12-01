@@ -1,206 +1,374 @@
 [
   {
-    "id": "reconcile-ai",
+    "id": "cleardock-3way-reconciliation",
     "featured": true,
-    "title": "ReconcileAI — 3-Way Supply Chain Inventory Auditor & Copilot",
-    "category": "Operations & Backend",
-    "thumbnail": "/assets/reconcile-ai-banner.svg",
-    "description": "Enterprise-grade 3-Way reconciliation engine eliminating manual discrepancies between ERP Purchase Orders (PO 43), Commercial Customs Invoices (Ped 41), and Physical Dock QC counts.",
-    "long_description": "ReconcileAI is a production-grade operations automation engine and audit copilot. It resolves the classic multi-tier supply chain mismatch between Parent Prepacks (PRK) and Child SKUs (UN) using deterministic heuristic curve verification (100% zero-error curve validation). Features include self-healing spreadsheet recovery for damaged official Excel models, fast-paste dual TSV strips (Cols AS:AZ) allowing operators to square official corporate closures in under 10 seconds, and 1-click generation of fully squared .xlsm workbooks with intact corporate VBA macros. Packaged as a 100% standalone portable distribution requiring zero Python runtime or administrative rights.",
+    "title": "ClearDock — 3-Way Inventory Reconciliation Suite",
+    "title_es": "ClearDock — Motor de Conciliación de Inventarios 3-Way",
+    "category": "Operations & ERP",
+    "contextBadge": "Open Source · v1.0.0",
+    "contextBadge_es": "Open Source · v1.0.0",
+    "thumbnail": "/assets/projects/cleardock-semaforo.png",
+    "secondaryImage": "/assets/projects/cleardock-inspector.png",
+    "description": "Independent open-source suite (React 19/TypeScript, .NET 9 WPF, Python CLI) reconciling Purchase Orders (PO 43), customs invoices (41), and dock QC workbooks with synthetic demo data.",
+    "description_es": "Suite open-source independiente (React 19/TypeScript, .NET 9 WPF, Python CLI) que concilia órdenes de compra (PO 43), facturas aduaneras (41) y conteos de calidad en muelle con datos sintéticos.",
+    "long_description": "ClearDock supersedes my earlier ACR (3-way-inventory-reconciliation) prototype as a unified, privacy-first supply chain audit suite running completely offline. All three editions share identical deterministic business rules: Cardinal Discrepancy accounting (shortages and overages never offset across materials), Largest-Remainder proportional prepack BOM splitting, blind-receiving protection locking NCR claims at $0.00 when physical counts are pending, SAP clipboard sanitization, and macro-safe .xlsm export preserving xl/vbaProject.bin verified with SHA-256 checksums. Built independently on synthetic fixtures; not an employer-deployed system.",
+    "long_description_es": "ClearDock unifica y evoluciona el prototipo previo ACR en una suite offline y determinista con paridad matemática entre Web, Desktop (.NET 9 WPF) y CLI Python. Aplica la regla cardinal de discrepancias (faltantes y sobrantes no se compensan entre materiales), explosión proporcional de curvas BOM por residuo mayor, protección ante montaje a ciegas bloqueando reclamos NCR en $0.00, saneamiento de portapapeles SAP y exportación .xlsm segura para macros con verificación SHA-256 de xl/vbaProject.bin. Desarrollado de forma independiente con datos sintéticos; no es un sistema desplegado por un empleador.",
     "metrics": [
-      "100% Zero-Error Curve Validation",
-      "10-Second Macro Sync Strip",
-      "Zero-Installation Portable Distro",
-      "Self-Healing Excel VBA"
+      "203 xUnit + 55 pytest + Web core deterministic tests",
+      "Cross-edition rule parity (.NET 9 WPF, React 19, Python CLI)",
+      "Macro-safe .xlsm export with SHA-256 VBA binary checks",
+      "GitHub Actions CI + self-contained Windows x64 release"
+    ],
+    "metrics_es": [
+      "203 pruebas xUnit + 55 pytest + suite determinista Web",
+      "Paridad de reglas entre .NET 9 WPF, React 19 y Python CLI",
+      "Exportación .xlsm segura con verificación SHA-256 de VBA",
+      "CI en GitHub Actions y release portable Windows x64"
     ],
     "tags": [
+      "C#",
+      ".NET 9 WPF",
+      "React 19",
+      "TypeScript",
+      "OpenXML",
+      "SheetJS",
       "Python",
-      "Streamlit",
-      "OpenPyXL",
-      "Heuristic Algorithms",
-      "Supply Chain",
-      "ERP / SAP"
+      "xUnit"
     ],
     "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/3-Way-Inventory-Reconciliation",
-      "demo": "https://github.com/D4RKL0RD-J0571N/3-Way-Inventory-Reconciliation"
+      "repo": "https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation",
+      "release": "https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation/releases/tag/v1.0.0"
     }
   },
   {
-    "id": "crm-orchestrator",
+    "id": "opsflow-360",
+    "featured": true,
+    "title": "OpsFlow 360 — 3-Way Logistics & SAP EWM Control Tower",
+    "title_es": "OpsFlow 360 — Torre de Control Logística 3-Way y SAP EWM",
+    "category": "Operations & ERP",
+    "contextBadge": "Open Source · v1.0.0",
+    "contextBadge_es": "Open Source · v1.0.0",
+    "thumbnail": "/assets/projects/opsflow-dashboard.png",
+    "secondaryImage": "/assets/projects/opsflow-wizard.png",
+    "description": "Offline-capable React 19 / TypeScript PWA and single-file portable HTML control tower tracking import containers from Customs/DUA and SAP EWM (VL31N/HU) through Quality Control and Mov 101/641.",
+    "description_es": "PWA offline en React 19 / TypeScript y bundle HTML portable para controlar contenedores de importación desde Aduana/DUA y SAP EWM (VL31N/HU) hasta Control de Calidad y cierres Mov 101/641.",
+    "long_description": "Modeled independently on real import container receiving workflows, OpsFlow 360 models a six-stage container lifecycle with downstream milestone gating, SAP document reference validation (PO 43, Pedido 41, VL31N, EWM, Handling Units), split-shipment Radar cross-checking (Parte B), automated data hygiene diagnostics, formatted 3-tab ExcelJS executive workbooks, and optional two-way Google Sheets sync via Firebase OAuth.",
+    "long_description_es": "Modelado de forma independiente sobre flujos operativos de recepción de importaciones, OpsFlow 360 gestiona seis etapas deterministas con validación de referencias SAP (PO 43, Pedido 41, VL31N, EWM, Handling Units), cruce de embarques parciales Radar (Parte B), motor de higiene de datos, exportación ExcelJS de tres pestañas con fórmulas y sincronización opcional con Google Sheets vía Firebase OAuth.",
+    "metrics": [
+      "6-stage workflow state machine with milestone gating",
+      "Split-shipment Radar matcher & data hygiene checks",
+      "3-tab ExcelJS report generator & Google Sheets OAuth sync",
+      "PWA + single-file OpsFlow_360_Portable.html release"
+    ],
+    "metrics_es": [
+      "Máquina de estados de 6 etapas con validación de hitos",
+      "Cruce de embarques parciales Radar e higiene de datos",
+      "Exportador ExcelJS de 3 pestañas y sync con Google Sheets",
+      "PWA offline y ejecutable único OpsFlow_360_Portable.html"
+    ],
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "Tailwind CSS",
+      "ExcelJS",
+      "PWA",
+      "Google Sheets API"
+    ],
+    "links": {
+      "repo": "https://github.com/D4RKL0RD-J0571N/opsflow-360",
+      "release": "https://github.com/D4RKL0RD-J0571N/opsflow-360/releases/tag/v1.0.0"
+    }
+  },
+  {
+    "id": "radar-audit-ledger",
+    "featured": true,
+    "title": "RADAR Audit & Ledger — PO Chain & Reception Engine",
+    "title_es": "RADAR Audit & Ledger — Auditoría Financiera y Cadenas PO",
+    "category": "Operations & ERP",
+    "contextBadge": "Open Source · v1.0.0",
+    "contextBadge_es": "Open Source · v1.0.0",
+    "thumbnail": "/assets/projects/radar-dashboard.png",
+    "secondaryImage": "/assets/projects/radar-po-chains.png",
+    "description": "Offline-first TypeScript audit engine that parses multi-year RADAR workbooks, repairs corrupted Excel serial fields, traces cross-container PO rollovers, and reconciles physical reception with Credit Notes.",
+    "description_es": "Motor de auditoría financiera offline en TypeScript que ingesta libros RADAR multianuales, corrige campos corruptos de Excel, rastrea cadenas de PO entre contenedores y concilia recepción física vs. Notas de Crédito.",
+    "long_description": "Built around pure framework-independent TypeScript domain modules and verified by 22 automated unit tests, RADAR Audit & Ledger ingests Formats A, B, and C across multi-year spreadsheets, recovers 1900 Excel date serial corruption in CBM columns, traces cross-container and inter-year PO continuations (SALDO to CERRADO), flags stagnant aging (>90d) and dust thresholds, and reconciles Ordered, Invoiced, Physical Received, and Credit Note (NC) quantities without cross-container misattribution.",
+    "long_description_es": "Estructurado sobre módulos de dominio puros en TypeScript con 22 pruebas unitarias automatizadas, RADAR Audit & Ledger procesa formatos A, B y C entre años fiscales, recupera columnas CBM corruptas por seriales de fecha Excel, rastrea continuaciones de órdenes entre contenedores (SALDO a CERRADO), detecta antigüedad (>90d) y saldos polvo, y concilia OC, facturado, físico recibido y Notas de Crédito (NC).",
+    "metrics": [
+      "22 unit tests across parser, audit & reception modules",
+      "Multi-year Format A/B/C parser & CBM serial recovery",
+      "Cross-container PO chain & aging/dust classification",
+      "ExcelJS audit workbook + single-file HTML bundle"
+    ],
+    "metrics_es": [
+      "22 pruebas unitarias en parser, auditoría y recepción",
+      "Parser multianual Formatos A/B/C y recuperación CBM",
+      "Cadenas de PO entre contenedores, antigüedad y polvo",
+      "Exportación ExcelJS y bundle HTML portátil único"
+    ],
+    "tags": [
+      "TypeScript",
+      "React 19",
+      "Vite 8",
+      "Tailwind CSS",
+      "ExcelJS",
+      "SheetJS",
+      "Node Test Runner"
+    ],
+    "links": {
+      "repo": "https://github.com/D4RKL0RD-J0571N/radar-audit-ledger",
+      "release": "https://github.com/D4RKL0RD-J0571N/radar-audit-ledger/releases/tag/v1.0.0"
+    }
+  },
+  {
+    "id": "mod-localization-workbench",
+    "featured": true,
+    "title": "Mod Localization Workbench — Binary & HITL IDE",
+    "title_es": "Mod Localization Workbench — IDE Binario y HITL",
+    "category": "Full-Stack & Desktop",
+    "contextBadge": "Open Source · v0.4.0",
+    "contextBadge_es": "Open Source · v0.4.0",
+    "thumbnail": "/assets/projects/mod-workbench-ide.png",
+    "secondaryImage": "/assets/projects/mod-workbench-mcp.png",
+    "description": "Local-first .NET 9 desktop workbench and React/Dockview IDE featuring clean-room Bethesda binary/audio codecs, SQLite WAL/FTS5 with HITL_GUARD triggers, and a 14-tool MCP stdio server.",
+    "description_es": "IDE de escritorio local-first en .NET 9 y React/Dockview con códecs binarios y de audio propios, SQLite WAL/FTS5 con triggers HITL_GUARD y servidor MCP stdio de 14 herramientas.",
+    "long_description": "Built under Clean Architecture in .NET 9 with 40 deterministic xUnit tests, Mod Localization Workbench parses and patches ESP/ESM/ESL TLV records (with bit-for-bit passthrough for untouched records), BSA v104/v105 archives (clean-room LZ4), Papyrus .PEX strings guarded by a 3-tier call-site allowlist, Media Foundation .FUZ/.XWM audio, FOMOD XML, and zero-overwrite DSD JSON packs. Pairs a 7-panel React 18 + Dockview + CodeMirror 6 frontend with SQLite WAL/FTS5 persistence, portable .locdict N1–N6 canon cascades, and bidirectional AI/MCP tooling.",
+    "long_description_es": "Desarrollado bajo Clean Architecture en .NET 9 con 40 pruebas deterministas en xUnit, parsea y parchea registros TLV ESP/ESM/ESL (con passthrough idéntico bit a bit en registros intactos), archivos BSA v104/v105 (LZ4 propio), cadenas Papyrus .PEX protegidas por allowlist de 3 niveles, audio .FUZ/.XWM vía Media Foundation, XML FOMOD y paquetes DSD JSON. Combina un IDE en React 18 + Dockview + CodeMirror 6 con SQLite WAL/FTS5, diccionarios .locdict N1–N6 y servidor MCP de 14 herramientas.",
+    "metrics": [
+      "Clean-room .NET 9 TLV, BSA/LZ4, PEX & FUZ/XWM codecs",
+      "40 deterministic xUnit tests & 3-tier .PEX safety lock",
+      "SQLite WAL + FTS5 + unbypassable HITL_GUARD triggers",
+      "React 18 + Dockview IDE & 14-tool MCP stdio server"
+    ],
+    "metrics_es": [
+      "Códecs propios en .NET 9 para TLV, BSA/LZ4, PEX y FUZ/XWM",
+      "40 pruebas xUnit y bloqueo de seguridad .PEX en 3 niveles",
+      "SQLite WAL + FTS5 + triggers HITL_GUARD en base de datos",
+      "IDE React 18 + Dockview y servidor MCP stdio de 14 herramientas"
+    ],
+    "tags": [
+      "C#",
+      ".NET 9",
+      "SQLite WAL/FTS5",
+      "React 18",
+      "TypeScript",
+      "MCP Server",
+      "Dockview",
+      "xUnit"
+    ],
+    "links": {
+      "repo": "https://github.com/D4RKL0RD-J0571N/mod-localization-workbench",
+      "release": "https://github.com/D4RKL0RD-J0571N/mod-localization-workbench/releases/tag/v0.4.0"
+    }
+  },
+  {
+    "id": "lumina-compliance-engine",
+    "featured": true,
+    "title": "Lumina — Context-Aware AI Compliance Engine",
+    "title_es": "Lumina — Motor de Orquestación y Cumplimiento IA",
+    "category": "Applied AI & Tooling",
+    "contextBadge": "Live Demo · Open Source",
+    "contextBadge_es": "Demo en Vivo · Open Source",
+    "thumbnail": "/assets/projects/lumina-architecture.svg",
+    "description": "Multi-domain LLM broker enforcing L1/L2/L3 prompt isolation, deterministic security/legal/medical guardrails, regex PII redaction, and per-chunk SSE streaming across Vercel, Supabase Deno Edge, and FastAPI.",
+    "description_es": "Orquestador LLM multidominio con aislamiento de prompts L1/L2/L3, guardrails deterministas (seguridad, legal, médico), redacción PII con regex y streaming SSE sobre Vercel, Supabase Edge y FastAPI.",
+    "long_description": "Lumina isolates system safety rules (L1), domain personas (L2), and grounded retrieval context (L3) to prevent cross-domain context bleed-through. Every request and streaming response chunk passes through deterministic keyword/policy compliance scanners and regex PII redaction (emails, phone numbers, card patterns), backed by Supabase Edge Functions (Deno), FastAPI local development parity, LM Studio connectivity, Prometheus metrics, and pytest + frontend test suites.",
+    "long_description_es": "Lumina separa estrictamente las reglas base de seguridad (L1), las personas de dominio (L2) y el contexto recuperado (L3) para evitar contaminación entre dominios. Cada solicitud y fragmento SSE atraviesa escáneres deterministas de cumplimiento y redacción PII con regex (correos, teléfonos, tarjetas), integrando Supabase Edge Functions (Deno), backend FastAPI, LM Studio, métricas Prometheus y suites de pruebas.",
+    "metrics": [
+      "L1/L2/L3 tripartite prompt hierarchy & bleed-through guard",
+      "Deterministic policy scanner + regex PII redaction",
+      "Live React frontend on Vercel + Supabase Edge API",
+      "FastAPI parity backend with pytest & Prometheus metrics"
+    ],
+    "metrics_es": [
+      "Jerarquía tripartita L1/L2/L3 y detección de bleed-through",
+      "Escáner determinista de políticas y redacción PII por regex",
+      "Frontend en vivo en Vercel + API en Supabase Edge Functions",
+      "Backend FastAPI con pruebas pytest y métricas Prometheus"
+    ],
+    "tags": [
+      "TypeScript",
+      "React",
+      "Supabase Edge",
+      "Python",
+      "FastAPI",
+      "LM Studio",
+      "Docker",
+      "Prometheus"
+    ],
+    "links": {
+      "repo": "https://github.com/D4RKL0RD-J0571N/Lumina-Automated-Context-Aware-Engagement---Compliance-Engine",
+      "demo": "https://lumina-engine-two.vercel.app/"
+    }
+  },
+  {
+    "id": "fulcrum-warehouse-sim",
+    "featured": true,
+    "title": "Fulcrum — Discrete-Event Warehouse Optimization",
+    "title_es": "Fulcrum — Optimización de Almacenes por Simulación",
+    "category": "Operations & ERP",
+    "contextBadge": "Open Source · Monorepo",
+    "contextBadge_es": "Open Source · Monorepo",
+    "thumbnail": "/assets/projects/fulcrum-architecture.svg",
+    "description": "Simulation-first multi-tier distribution center monorepo pairing a Next.js 14 control tower and TypeScript discrete-event engine with a .NET 9 simulation worker verified by golden-file parity tests.",
+    "description_es": "Monorepo orientado a simulación discreta para centros de distribución de alta densidad que combina torre de control Next.js 14 y motor TypeScript con un worker en .NET 9 verificado por golden-files.",
+    "long_description": "Designed under Clean Architecture and DDD, Fulcrum models mixed 6-digit Manipulation Units (MUs), ground-tier draw penalties, box shuffle delays, and forklift lockout contention using an integer virtual clock and seeded PCG-32 PRNG. Keeps pure domain rules isolated in @fulcrum/domain, pairs @fulcrum/sim-engine (TS) with Fulcrum.SimWorker (.NET 9) via golden-fixture byte-identical tests, and persists inventory ledgers with Supabase PostgreSQL Row-Level Security (RLS).",
+    "long_description_es": "Diseñado bajo Clean Architecture y DDD, Fulcrum modela contenedores mixtos (MU), penalizaciones de extracción y contención de montacargas mediante reloj entero virtual y PRNG PCG-32 con semilla. Mantiene las reglas de dominio aisladas en @fulcrum/domain, verifica paridad exacta entre TypeScript y el worker .NET 9 con pruebas golden-file y persiste libros de inventario con Supabase PostgreSQL y RLS.",
+    "metrics": [
+      "Dual TypeScript & C# .NET 9 discrete-event sim parity",
+      "PCG-32 seeded simulation with golden-fixture xUnit tests",
+      "Next.js 14 control tower with 2D layout & MU locator",
+      "Supabase PostgreSQL append-only ledger & RLS policies"
+    ],
+    "metrics_es": [
+      "Paridad determinista entre motores TypeScript y C# .NET 9",
+      "Simulación con semilla PCG-32 y pruebas golden-file xUnit",
+      "Torre de control Next.js 14 con plano 2D y buscador MU",
+      "Libro append-only en Supabase PostgreSQL con aislamiento RLS"
+    ],
+    "tags": [
+      "TypeScript",
+      "Next.js 14",
+      "C#",
+      ".NET 9",
+      "Supabase RLS",
+      "Zod",
+      "Vitest",
+      "xUnit"
+    ],
+    "links": {
+      "repo": "https://github.com/D4RKL0RD-J0571N/Fulcrum"
+    }
+  },
+  {
+    "id": "enterprise-ai-crm",
     "featured": true,
     "title": "Enterprise AI CRM — Human-in-the-Loop Orchestrator",
-    "category": "Operations & Backend",
-    "thumbnail": "/assets/crm-orchestrator-banner.svg",
-    "description": "Compliance-first AI orchestration framework combining local LLM inference, deterministic safety guardrails, and real-time Human-in-the-Loop oversight.",
-    "long_description": "Designed and built an enterprise-grade AI orchestration framework integrating Local LLMs with WhatsApp for auditable, human-supervised customer communication in regulated sectors. Employs deterministic regex and policy guardrails, dynamic intent routing, real-time WebSocket negotiation for operator approval queues, and complete observability via Prometheus metrics. Decoupled architecture with FastAPI backend and high-performance React dashboard.",
+    "title_es": "Enterprise AI CRM — Orquestador Human-in-the-Loop",
+    "category": "Applied AI & Tooling",
+    "contextBadge": "Open Source",
+    "contextBadge_es": "Open Source",
+    "thumbnail": "/assets/projects/crm-hitl-architecture.svg",
+    "description": "FastAPI webhook and WebSocket WhatsApp CRM integrating local/cloud LLMs with a Security Sentinel classifier, confidence gating, operator approval/edit/reject queue, and Prometheus telemetry.",
+    "description_es": "CRM WhatsApp con webhooks FastAPI y WebSockets que integra LLMs locales o en la nube con clasificador Security Sentinel, cola de aprobación humana en tiempo real y telemetría Prometheus.",
+    "long_description": "Combines a pre-inference deterministic Security Sentinel classifier (distinguishing security violations from out-of-scope topics), hybrid DB + environment configuration precedence, idempotent WebSocket broadcasting for operator review (Approve/Edit/Reject), SQLAlchemy SecurityAudit logging, and Prometheus /metrics endpoints verified with pytest unit tests and Playwright E2E specs.",
+    "long_description_es": "Integra un clasificador previo determinista Security Sentinel, precedencia híbrida entre variables de entorno y base de datos, cola WebSocket idempotente para aprobación/edición/rechazo por operadores, registro SecurityAudit en SQLAlchemy y endpoint /metrics para Prometheus con pruebas pytest y Playwright.",
     "metrics": [
-      "Deterministic Pre-Scan Guardrails",
-      "Sub-100ms Intent Routing",
-      "Prometheus Telemetry",
-      "Full Audit Logging"
+      "Pre-inference Security Sentinel & Zero-Echo rules",
+      "Real-time WebSocket HITL approval/edit queue",
+      "Prometheus /metrics & SQLAlchemy SecurityAudit log",
+      "Dockerized stack with pytest & Playwright E2E"
+    ],
+    "metrics_es": [
+      "Security Sentinel previo y reglas Zero-Echo",
+      "Cola HITL en tiempo real vía WebSockets",
+      "Métricas Prometheus y bitácora SecurityAudit",
+      "Stack Dockerizado con pytest y Playwright E2E"
     ],
     "tags": [
       "Python",
       "FastAPI",
       "WebSockets",
-      "Local LLMs",
-      "Redis",
-      "Docker"
+      "SQLAlchemy",
+      "React",
+      "TypeScript",
+      "Docker",
+      "Prometheus"
     ],
     "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator",
-      "demo": "https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator"
+      "repo": "https://github.com/D4RKL0RD-J0571N/Enterprise-AI-CRM-Human-in-the-Loop-Orchestrator"
     }
   },
   {
-    "id": "unity-sdd-framework",
-    "featured": true,
-    "title": "Unity Modular Core — Spec-Driven Game Architecture",
-    "category": "Game Systems & Architecture",
-    "thumbnail": "/assets/unity-architecture-banner.svg",
-    "description": "Constitutional Spec-Driven Development (SDD) game engine blueprint synthesizing lessons from 14 projects into pure C# domain decoupling, Service Locator, and ScriptableObject data flow.",
-    "long_description": "A comprehensive game systems blueprint based on the SpecKit Spec-Driven Development methodology. Enforces strict constitutional articles: Pure C# Domain Layer with zero Unity engine dependencies for isolated unit testing, Service Locator / Inversion of Control pattern to ban manager singletons, and type-safe Event Bus communication. Bridges seamlessly into Unity 6 URP infrastructure, ScriptableObject registries, and custom editor tooling for rapid game designer iteration.",
-    "metrics": [
-      "Zero-Dependency Pure C# Domain",
-      "100% Isolated NUnit Testable",
-      "Zero Singleton Architecture",
-      "Designer ScriptableObject Registries"
-    ],
+    "id": "the-vault",
+    "featured": false,
+    "title": "The Vault — Local-First AI Code Archaeology",
+    "title_es": "The Vault — Arqueología de Código Local con IA",
+    "category": "Applied AI & Tooling",
+    "contextBadge": "Open Source · Phase 1 Backend",
+    "contextBadge_es": "Open Source · Backend Fase 1",
+    "thumbnail": "/assets/projects/the-vault-architecture.svg",
+    "description": "Offline codebase indexer combining deterministic Tree-sitter AST symbol extraction, content-hash incremental skipping, SQLite + Qdrant vector search, local Ollama docs, and FastAPI.",
+    "description_es": "Indexador offline de repositorios que combina extracción AST determinista con Tree-sitter, caché por hash de contenido, búsqueda semántica en SQLite + Qdrant, Ollama local y FastAPI.",
+    "long_description": "Designed to catalog local repositories across drives without cloud dependencies. Uses Tree-sitter for deterministic symbol extraction, skips unchanged symbols via content hashes, stores metadata in SQLite and embeddings in Qdrant (Docker), generates symbol documentation with local Ollama (Qwen2.5-Coder), and reports 98% backend test coverage with pytest.",
+    "long_description_es": "Diseñado para indexar proyectos locales entre discos sin dependencias en la nube. Extrae símbolos con Tree-sitter, omite símbolos sin cambios mediante hash de contenido, guarda metadatos en SQLite y vectores en Qdrant, genera documentación con Ollama local y alcanza 98% de cobertura en pruebas pytest de backend.",
     "tags": [
-      "C#",
-      "Unity 6",
-      "Spec-Driven Development",
-      "ScriptableObjects",
-      "Software Architecture",
-      "Editor Tooling"
+      "Python",
+      "FastAPI",
+      "Tree-sitter",
+      "Qdrant",
+      "Ollama",
+      "SQLite",
+      "Tauri v2",
+      "pytest"
     ],
     "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/3D-Learning-Prototype",
-      "demo": "https://github.com/D4RKL0RD-J0571N/3D-Learning-Prototype"
+      "repo": "https://github.com/D4RKL0RD-J0571N/the-vault"
     }
   },
   {
-    "id": "elms",
+    "id": "la-mente-del-guerrero",
     "featured": true,
-    "title": "ELMS — Echo-Location Maze System & Sonar Shaders",
-    "category": "Game Systems & Architecture",
-    "thumbnail": "/assets/elms-banner.svg",
-    "description": "Procedural maze generation and real-time echo-location mechanics powered by custom HLSL/ShaderLab wavefront shaders and decoupled event mechanics.",
-    "long_description": "ELMS is a real-time exploration demonstration combining procedural generation with an acoustic visibility mechanic. Developed with decoupled systems and designer-centric tooling. Features a custom HLSL wavefront shader calculating real-time distance fields to reveal unseen labyrinth geometry as sound pulses propagate, alongside runtime seed management and modular player controllers.",
+    "title": "La Mente del Guerrero — Digital Academy, LMS & Commerce",
+    "title_es": "La Mente del Guerrero — Academia Digital, LMS y Comercio",
+    "category": "Full-Stack & Desktop",
+    "contextBadge": "Open Source · v1.0.0",
+    "contextBadge_es": "Open Source · v1.0.0",
+    "thumbnail": "/assets/projects/lmg-home.png",
+    "secondaryImage": "/assets/projects/lmg-programs.png",
+    "description": "Full-stack modular academy, 21-day interactive diary, PNL Basic/PRO LMS, Zoom mentorship scheduler, student CRM, and ONVO commerce engine built with React 19, Express, and Supabase RLS.",
+    "description_es": "Plataforma modular de academia digital, diario interactivo de 21 días, LMS por niveles, agenda de mentorías Zoom, CRM estudiantil y comercio ONVO en React 19, Express y Supabase RLS.",
+    "long_description": "Structured with explicit domain modules and verified by 52 automated unit and integration tests. Implements 4-tier RBAC with IDOR protections, immutable content snapshots, entitlement separation across tracks, cent-accurate coupon/order state machines with HMAC-SHA256 webhook verification, conflict-free mentorship scheduling, and role-based analytics.",
+    "long_description_es": "Estructurada en módulos de dominio con 52 pruebas automatizadas unitarias y de integración. Implementa RBAC de 4 roles con protección IDOR, snapshots inmutables de contenido, separación de accesos por programa, máquina de estados de órdenes/cupones con verificación HMAC-SHA256, agenda libre de colisiones y analítica operativa.",
     "metrics": [
-      "Real-Time HLSL Wavefront Shader",
-      "Decoupled Procedural Generation",
-      "Zero-Allocation Audio Triggers"
+      "52 passing domain & E2E integration tests",
+      "4-tier RBAC with IDOR guards & Supabase RLS",
+      "ONVO checkout, coupons & HMAC-SHA256 webhooks",
+      "LMS Basic/PRO entitlement & Zoom booking engine"
+    ],
+    "metrics_es": [
+      "52 pruebas de dominio e integración E2E",
+      "RBAC de 4 roles con protección IDOR y Supabase RLS",
+      "Comercio ONVO, cupones y webhooks HMAC-SHA256",
+      "LMS Basic/PRO y motor de agenda Zoom sin choques"
     ],
     "tags": [
-      "C#",
-      "Unity",
-      "HLSL",
-      "ShaderLab",
-      "Procedural Generation"
+      "React 19",
+      "TypeScript",
+      "Express",
+      "Tailwind CSS",
+      "Supabase RLS",
+      "Node Test Runner"
     ],
     "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/MazePrototype",
-      "demo": "https://www.youtube.com/watch?v=9TGZjnqw-4M"
+      "repo": "https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero",
+      "release": "https://github.com/D4RKL0RD-J0571N/la-mente-del-guerrero/releases/tag/v1.0.0"
     }
   },
   {
     "id": "nebula-view",
-    "featured": true,
-    "title": "NebulaView — Provider-First Content Discovery System",
-    "category": "Web Architecture & Tools",
+    "featured": false,
+    "title": "NebulaView — Bilingual Media Discovery App",
+    "title_es": "NebulaView — Plataforma Bilingüe de Descubrimiento Media",
+    "category": "Full-Stack & Desktop",
+    "contextBadge": "Live Demo · Open Source",
+    "contextBadge_es": "Demo en Vivo · Open Source",
     "thumbnail": "/assets/nebula-view-banner.svg",
-    "description": "Bilingual (EN / ES-419) media discovery web application with resilient multi-provider streaming fallbacks, TMDB meta-enrichment, and Next.js / Supabase.",
-    "long_description": "NebulaView is a provider-first entertainment platform built on Next.js 14 and TypeScript. Solves API instability and geo-blocking by implementing Consumet extensions with automated provider fallback. Features dynamic TMDB metadata ingestion, Redis edge caching for sub-second responses, Supabase user persistence, and fluid Framer Motion micro-interactions.",
-    "metrics": [
-      "Zero-Downtime Provider Failover",
-      "Bilingual i18n Localization",
-      "Sub-second Edge Ingestion"
-    ],
+    "description": "Bilingual (EN / ES-419) Next.js 14 and TypeScript discovery web app backed by TMDB metadata, TanStack Query caching, Upstash Redis, Supabase persistence, and multi-palette theming.",
+    "description_es": "Aplicación web bilingüe (EN / ES-419) en Next.js 14 y TypeScript con metadatos TMDB, caché en TanStack Query y Upstash Redis, persistencia en Supabase y selector de temas.",
+    "long_description": "Full-stack Next.js 14 application featuring debounced search with infinite scroll, TMDB API integration, Upstash Redis caching, Supabase authentication for persisted favorites and preferences, and bilingual localization via next-intl.",
+    "long_description_es": "Aplicación full-stack en Next.js 14 con búsqueda con debounce y scroll infinito, integración con la API de TMDB, caché con Upstash Redis, autenticación en Supabase para favoritos y preferencias, e internacionalización vía next-intl.",
     "tags": [
+      "Next.js 14",
       "TypeScript",
-      "Next.js",
+      "Tailwind CSS",
       "Supabase",
-      "Redis",
-      "TailwindCSS",
+      "Upstash Redis",
       "Vercel"
     ],
     "links": {
       "repo": "https://github.com/D4RKL0RD-J0571N/nebula-view",
       "demo": "https://nebula-view.vercel.app/"
-    }
-  },
-  {
-    "id": "resourcemanager",
-    "featured": false,
-    "title": "ResourceManager — Clean Service Architecture Toolkit",
-    "category": "Web Architecture & Tools",
-    "thumbnail": "/assets/project-placeholder.svg",
-    "description": "Modular TypeScript backend toolkit demonstrating clean service architecture, CRUD lifecycle, permission layers, and strict data validation.",
-    "long_description": "A TypeScript-first backend toolkit designed to test robust patterns for modern SaaS services and web APIs. Features clean service boundaries, declarative permission models, schema-based request validation, and zero-coupling data access layers.",
-    "metrics": [
-      "Zero-Coupling Service Boundaries",
-      "Declarative RBAC",
-      "Strict Schema Contracts"
-    ],
-    "tags": [
-      "TypeScript",
-      "Node.js",
-      "Clean Architecture",
-      "REST API"
-    ],
-    "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/resourcemanager",
-      "demo": "https://github.com/D4RKL0RD-J0571N/resourcemanager"
-    }
-  },
-  {
-    "id": "local-ai-framework",
-    "featured": false,
-    "title": "Local AI Companion — Quantized Offline Assistant Framework",
-    "category": "Operations & Backend",
-    "thumbnail": "/assets/project-placeholder.svg",
-    "description": "Privacy-first modular framework running quantized local LLMs with contextual episodic memory and persona persistence.",
-    "long_description": "An offline-first AI framework designed for zero-cloud environments. Manages local model inference orchestration via Python and PyTorch with 4-bit/8-bit quantization for consumer hardware. Includes long-term conversational memory graphs and desktop integration logic.",
-    "metrics": [
-      "100% Offline Local Inference",
-      "4-bit Quantization on Consumer GPUs",
-      "Episodic Memory Graph"
-    ],
-    "tags": [
-      "Python",
-      "PyTorch",
-      "Local LLMs",
-      "Quantization",
-      "Vector Memory"
-    ],
-    "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/local-ai-companion",
-      "demo": "https://github.com/D4RKL0RD-J0571N/local-ai-companion"
-    }
-  },
-  {
-    "id": "rpgmz-video",
-    "featured": false,
-    "title": "Custom HTML5 Video & Cinematic Controller (RPG Maker MZ)",
-    "category": "Game Systems & Architecture",
-    "thumbnail": "/assets/project-placeholder.svg",
-    "description": "Engine plugin expanding video playback for dynamic alpha layering, loop points, and interpreter-integrated interactive skips.",
-    "long_description": "Developed a JavaScript plugin directly hooking into RPG Maker MZ's core interpreter to grant fine-grained cinematic control. Enables alpha-channel video blending, variable playback speeds, seamless looping, and conditional interactive event branching.",
-    "metrics": [
-      "Direct Interpreter Hooking",
-      "Hardware-Accelerated Alpha Blending",
-      "Zero-Lag Loop Points"
-    ],
-    "tags": [
-      "JavaScript",
-      "RPG Maker MZ",
-      "Plugin Development",
-      "Game Tools"
-    ],
-    "links": {
-      "repo": "https://github.com/D4RKL0RD-J0571N/RPGMZ-plugins"
     }
   }
 ]

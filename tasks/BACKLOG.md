@@ -56,6 +56,12 @@
 | CP-001 | Implement CMS Auth Gate (UI & API) | P4 | `DONE` | `specs/CMS_PERSISTENCE.md#CP-001` |
 | CP-002 | Implement Git-based Save API | P4 | `DONE` | `specs/CMS_PERSISTENCE.md#CP-002` |
 
+## Phase 5 — V3 Professional Portfolio & Dual-Track CV Refactor (P0)
+
+| ID | Task | Priority | Status | Spec |
+|---|---|---|---|---|
+| V3-001 | Editorial UI theme, real screenshots, authentic 2026 projects & career history, and dual-track CV PDFs | P0 | `DONE` | `specs/PORTFOLIO_V3_REFACTOR.md` |
+
 ---
 
 ## Deferred / Future

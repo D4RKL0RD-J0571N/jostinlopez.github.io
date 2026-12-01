@@ -1,19 +1,57 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Mail, Github, Linkedin, FileText, Check, Copy, Download, Eye } from 'lucide-react';
+import { Send, Mail, Github, Linkedin, Check, Copy, Download, Eye, FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Modal } from './ui/Modal';
 import { Toast } from './ui/Toast';
 import { useContent } from '../context/ContentContext';
+import { APP_CONFIG } from '../config/constants';
+
+function buildMailtoHref(recipient, { name, email, message }) {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\n\n${message}`);
+    return `mailto:${recipient}?subject=${subject}&body=${body}`;
+}
 
 export default function Contact() {
     const { t } = useTranslation();
+    const { globalSettings } = useContent();
+
     const [copied, setCopied] = useState(false);
-    const [isResumeOpen, setIsResumeOpen] = useState(false);
-    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [activeResume, setActiveResume] = useState(null);
+    const [toastMessage, setToastMessage] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    const { globalSettings } = useContent();
+    const recipientEmail = globalSettings?.email || APP_CONFIG.email;
+    const githubUrl = globalSettings?.github || APP_CONFIG.socials.github;
+    const linkedinUrl = globalSettings?.linkedin || APP_CONFIG.socials.linkedin;
+
+    const resumeTracks = [
+        {
+            id: 'software',
+            title: t('contact.cvSoftware.title'),
+            subtitle: t('contact.cvSoftware.subtitle'),
+            url: APP_CONFIG.resumeTracks.softwareAi,
+            filename: 'Jostin_Lopez_CV_Software_AI.pdf'
+        },
+        {
+            id: 'operations',
+            title: t('contact.cvOperations.title'),
+            subtitle: t('contact.cvOperations.subtitle'),
+            url: APP_CONFIG.resumeTracks.operationsErp,
+            filename: 'Jostin_Lopez_CV_Operations_Automation.pdf'
+        }
+    ];
+
+    const showToast = (msg) => {
+        setToastMessage(msg);
+        setTimeout(() => setToastMessage(''), 4500);
+    };
+
+    const handleCopyEmail = () => {
+        navigator.clipboard?.writeText(recipientEmail);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -22,201 +60,248 @@ export default function Contact() {
         const data = Object.fromEntries(formData.entries());
 
         try {
-            if (globalSettings.formEndpoint) {
+            if (globalSettings?.formEndpoint) {
                 const response = await fetch(globalSettings.formEndpoint, {
                     method: 'POST',
                     body: JSON.stringify(data),
-                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
+                    headers: { Accept: 'application/json', 'Content-Type': 'application/json' }
                 });
-                if (response.ok) {
-                    setIsSubmitted(true);
-                    e.target.reset();
-                    setTimeout(() => setIsSubmitted(false), 5000);
-                } else {
-                    alert("Error sending message. Please try again.");
+                if (!response.ok) {
+                    throw new Error('Submission rejected');
                 }
-            } else {
-                // Simulation Mode
-                await new Promise(r => setTimeout(r, 1000));
-                setIsSubmitted(true);
-                setTimeout(() => setIsSubmitted(false), 5000);
                 e.target.reset();
+                showToast(t('contact.form.sent'));
+            } else {
+                const mailtoUrl = buildMailtoHref(recipientEmail, data);
+                const anchor = document.createElement('a');
+                anchor.href = mailtoUrl;
+                anchor.style.display = 'none';
+                document.body.appendChild(anchor);
+                anchor.click();
+                document.body.removeChild(anchor);
+                e.target.reset();
+                showToast(t('contact.form.mailtoLaunched'));
             }
         } catch (error) {
-            console.error("Form Error:", error);
-            alert("Network error. Please try again.");
+            console.error('Contact submission error:', error);
+            showToast(t('contact.form.error'));
         } finally {
             setIsSubmitting(false);
         }
     };
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText(globalSettings.email || 'contact@jostinlopez.com');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-    };
-
     return (
-        <section id="contact" className="py-20 bg-bg-base relative overflow-hidden">
-            <div className="absolute inset-0 z-0 opacity-30 pointer-events-none">
-                <div className="absolute bottom-0 left-1/4 w-[50rem] h-[50rem] bg-accent/5 rounded-full blur-[120px]" />
-            </div>
+        <section id="contact" className="py-16 md:py-24 bg-bg-base">
+            <div className="max-w-5xl mx-auto px-6">
+                <div className="max-w-2xl mb-12">
+                    <h2
+                        className="font-bold tracking-tight text-text-primary mb-3"
+                        style={{ fontSize: 'var(--h2)' }}
+                    >
+                        {t('contact.heading')}
+                    </h2>
+                    <p className="text-sm md:text-base text-text-secondary leading-relaxed">
+                        {t('contact.message')}
+                    </p>
+                </div>
 
-            <div className="container mx-auto px-6 relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.2 }}
-                    viewport={{ once: true }}
-                    className="max-w-4xl mx-auto"
-                >
-                    <div className="text-center mb-16">
-                        <h2 className="font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-text-primary to-text-secondary" style={{ fontSize: 'var(--h2)' }}>
-                            {t('contact.heading')}
-                        </h2>
-                        <p className="text-text-secondary text-lg">
-                            {t('contact.message')}
-                        </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-12">
-                        <div className="space-y-6">
-                            <button
-                                className="w-full group flex items-center gap-4 p-4 rounded-xl border border-bg-elevated/50 bg-bg-base/30 hover:bg-bg-base/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-accent/50"
-                                onClick={handleCopyEmail}
-                                aria-label={t('contact.emailAction')}
-                            >
-                                <div className="w-12 h-12 bg-bg-base rounded-lg flex items-center justify-center border border-bg-elevated text-accent group-hover:scale-110 transition-transform">
-                                    <Mail size={20} />
+                <div className="grid md:grid-cols-12 gap-8 items-start">
+                    <div className="md:col-span-6 space-y-6">
+                        <div className="p-5 rounded-xl bg-bg-surface border border-bg-elevated space-y-3">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="flex items-center gap-3 min-w-0">
+                                    <div className="p-2.5 rounded-lg bg-bg-base border border-bg-elevated text-accent shrink-0">
+                                        <Mail size={18} />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <h3 className="text-xs font-mono uppercase tracking-wider text-text-secondary">
+                                            {t('contact.emailLabel')}
+                                        </h3>
+                                        <a
+                                            href={`mailto:${recipientEmail}`}
+                                            className="text-sm font-medium text-text-primary hover:text-accent transition-colors break-all block"
+                                        >
+                                            {recipientEmail}
+                                        </a>
+                                    </div>
                                 </div>
-                                <div className="flex-grow">
-                                    <h4 className="font-bold text-text-primary">{t('contact.emailLabel')}</h4>
-                                    <p className="text-text-secondary text-sm">{t('contact.emailAction')}</p>
-                                </div>
-                                <div className="text-text-secondary">
-                                    {copied ? <Check size={18} className="text-accent" /> : <Copy size={18} />}
-                                </div>
-                            </button>
-
-                            <button
-                                onClick={() => setIsResumeOpen(true)}
-                                className="w-full group flex items-center gap-4 p-4 rounded-xl border border-bg-elevated/50 bg-bg-base/30 hover:bg-bg-base/50 transition-all text-left focus:outline-none focus:ring-2 focus:ring-accent/50"
-                                aria-label={t('contact.resumeAction')}
-                            >
-                                <div className="w-12 h-12 bg-bg-base rounded-lg flex items-center justify-center border border-bg-elevated text-accent group-hover:scale-110 transition-transform">
-                                    <FileText size={20} />
-                                </div>
-                                <div className="flex-grow">
-                                    <h4 className="font-bold text-text-primary">{t('contact.resumeLabel')}</h4>
-                                    <p className="text-text-secondary text-sm">{t('contact.resumeAction')}</p>
-                                </div>
-                                <div className="text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <Eye size={18} />
-                                </div>
-                            </button>
-
-                            <div className="pt-6 flex gap-4">
-                                <a href={globalSettings.github || "https://github.com/D4RKL0RD-J0571N"} target="_blank" rel="noreferrer" className="p-3 bg-bg-base border border-bg-elevated rounded-lg hover:border-accent text-text-secondary hover:text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-accent/50" aria-label="Github Profile">
-                                    <Github size={24} />
-                                </a>
-                                <a href={globalSettings.linkedin || "https://www.linkedin.com/in/jostin-lopez-b761261bb/"} target="_blank" rel="noreferrer" className="p-3 bg-bg-base border border-bg-elevated rounded-lg hover:border-accent text-text-secondary hover:text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-accent/50" aria-label="LinkedIn Profile">
-                                    <Linkedin size={24} />
-                                </a>
+                                <button
+                                    type="button"
+                                    onClick={handleCopyEmail}
+                                    aria-label={t('contact.emailCopy')}
+                                    className="px-3 py-1.5 rounded-lg border border-bg-elevated bg-bg-base text-xs text-text-secondary hover:text-text-primary inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 transition-colors"
+                                >
+                                    {copied ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
+                                    <span>{copied ? t('contact.emailCopied') : t('contact.emailCopy')}</span>
+                                </button>
                             </div>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-4 bg-bg-surface p-8 rounded-2xl border border-bg-elevated shadow-xl">
-                            <div className="space-y-2">
-                                <label htmlFor="name" className="block text-sm font-medium text-text-secondary pl-1">{t('contact.form.name')}</label>
-                                <input
-                                    name="name"
-                                    id="name"
-                                    type="text"
-                                    required
-                                    autoComplete="name"
-                                    className="w-full bg-bg-base border border-bg-elevated rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-all"
-                                    placeholder="John Doe"
-                                />
+                        <div className="p-5 rounded-xl bg-bg-surface border border-bg-elevated space-y-4">
+                            <div>
+                                <h3 className="text-sm font-bold text-text-primary flex items-center gap-2">
+                                    <FileText size={16} className="text-accent" />
+                                    <span>{t('contact.cvHeading')}</span>
+                                </h3>
+                                <p className="text-xs text-text-secondary mt-1">{t('contact.cvSubtext')}</p>
                             </div>
-                            <div className="space-y-2">
-                                <label htmlFor="email" className="block text-sm font-medium text-text-secondary pl-1">{t('contact.form.email')}</label>
-                                <input
-                                    name="email"
-                                    id="email"
-                                    type="email"
-                                    required
-                                    autoComplete="email"
-                                    spellCheck={false}
-                                    className="w-full bg-bg-base border border-bg-elevated rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-all"
-                                    placeholder="john@example.com"
-                                />
+
+                            <div className="space-y-3">
+                                {resumeTracks.map((track) => (
+                                    <div
+                                        key={track.id}
+                                        className="p-4 rounded-lg bg-bg-base border border-bg-elevated flex flex-col gap-3"
+                                    >
+                                        <div>
+                                            <h4 className="text-sm font-semibold text-text-primary">{track.title}</h4>
+                                            <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">{track.subtitle}</p>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => setActiveResume(track)}
+                                                className="px-3 py-1.5 rounded-md border border-bg-elevated bg-bg-surface text-xs font-medium text-text-secondary hover:text-text-primary inline-flex items-center gap-1.5 transition-colors"
+                                            >
+                                                <Eye size={13} />
+                                                <span>{t('contact.cvSoftware.preview')}</span>
+                                            </button>
+                                            <a
+                                                href={track.url}
+                                                download={track.filename}
+                                                className="px-3 py-1.5 rounded-md bg-accent text-white hover:bg-accent-hover text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+                                            >
+                                                <Download size={13} />
+                                                <span>{t('contact.cvSoftware.download')}</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                            <div className="space-y-2">
-                                <label htmlFor="message" className="block text-sm font-medium text-text-secondary pl-1">{t('contact.form.message')}</label>
-                                <textarea
-                                    name="message"
-                                    id="message"
-                                    required
-                                    rows={4}
-                                    className="w-full bg-bg-base border border-bg-elevated rounded-lg px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-all"
-                                    placeholder="Hello..."
-                                />
-                            </div>
-                            <button
-                                type="submit"
-                                disabled={isSubmitting}
-                                aria-busy={isSubmitting}
-                                className="btn-primary w-full px-0 disabled:opacity-50 disabled:cursor-not-allowed group focus:outline-none focus:ring-2 focus:ring-bg-base"
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <a
+                                href={githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-ghost gap-2 text-xs px-4 py-2"
+                                aria-label="GitHub Profile"
                             >
-                                {isSubmitting ? (
-                                    <span className="flex items-center justify-center gap-2">
-                                        <div className="w-4 h-4 border-2 border-bg-base border-t-transparent rounded-full animate-spin" />
-                                        Sending...
-                                    </span>
-                                ) : (
-                                    <>
-                                        {t('contact.form.send')}
-                                        <Send size={18} className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                                    </>
-                                )}
-                            </button>
-                        </form>
+                                <Github size={16} />
+                                <span>GitHub</span>
+                            </a>
+                            <a
+                                href={linkedinUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-ghost gap-2 text-xs px-4 py-2"
+                                aria-label="LinkedIn Profile"
+                            >
+                                <Linkedin size={16} />
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
                     </div>
-                </motion.div>
+
+                    <form
+                        onSubmit={handleSubmit}
+                        className="md:col-span-6 space-y-4 bg-bg-surface p-6 rounded-xl border border-bg-elevated"
+                    >
+                        <h3 className="text-sm font-bold text-text-primary mb-1">
+                            {t('contact.form.heading')}
+                        </h3>
+                        <div className="space-y-1.5">
+                            <label htmlFor="name" className="block text-xs font-medium text-text-secondary">
+                                {t('contact.form.name')}
+                            </label>
+                            <input
+                                name="name"
+                                id="name"
+                                type="text"
+                                required
+                                autoComplete="name"
+                                className="w-full bg-bg-base border border-bg-elevated rounded-lg px-3.5 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent transition-colors"
+                                placeholder={t('contact.form.namePlaceholder')}
+                            />
+                        </div>
+                        <div className="space-y-1.5">
+                            <label htmlFor="email" className="block text-xs font-medium text-text-secondary">
+                                {t('contact.form.email')}
+                            </label>
+                            <input
+                                name="email"
+                                id="email"
+                                type="email"
+                                required
+                                autoComplete="email"
+                                spellCheck={false}
+                                className="w-full bg-bg-base border border-bg-elevated rounded-lg px-3.5 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent transition-colors"
+                                placeholder={t('contact.form.emailPlaceholder')}
+                            />
+                        </div>
+                        <div className="space-y-1.5">
+                            <label htmlFor="message" className="block text-xs font-medium text-text-secondary">
+                                {t('contact.form.message')}
+                            </label>
+                            <textarea
+                                name="message"
+                                id="message"
+                                required
+                                rows={4}
+                                className="w-full bg-bg-base border border-bg-elevated rounded-lg px-3.5 py-2.5 text-sm text-text-primary focus:outline-none focus:border-accent transition-colors"
+                                placeholder={t('contact.form.messagePlaceholder')}
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            aria-busy={isSubmitting}
+                            className="btn-primary w-full gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            <span>{isSubmitting ? t('contact.form.sending') : t('contact.form.send')}</span>
+                            <Send size={15} />
+                        </button>
+                        {!globalSettings?.formEndpoint && (
+                            <p className="text-[11px] text-text-secondary leading-relaxed">
+                                {t('contact.form.mailtoHint')}
+                            </p>
+                        )}
+                    </form>
+                </div>
             </div>
 
-            {/* Resume Preview Modal */}
             <Modal
-                isOpen={isResumeOpen}
-                onClose={() => setIsResumeOpen(false)}
-                title={t('contact.resumeLabel')}
+                isOpen={Boolean(activeResume)}
+                onClose={() => setActiveResume(null)}
+                title={activeResume?.title || ''}
             >
-                <div className="flex flex-col h-full">
-                    <div className="bg-bg-base p-4 border-b border-bg-elevated flex justify-end">
-                        <a
-                            href="resume.pdf"
-                            download="Jostin_Lopez_Resume.pdf"
-                            className="btn-primary px-4 py-2 text-sm"
-                        >
-                            <Download size={18} className="mr-2" />
-                            Download PDF
-                        </a>
+                {activeResume && (
+                    <div className="flex flex-col h-full">
+                        <div className="bg-bg-base p-4 border-b border-bg-elevated flex justify-end">
+                            <a
+                                href={activeResume.url}
+                                download={activeResume.filename}
+                                className="btn-primary gap-2 text-xs px-4 py-2"
+                            >
+                                <Download size={15} />
+                                <span>{t('contact.cvSoftware.download')}</span>
+                            </a>
+                        </div>
+                        <div className="flex-grow bg-bg-surface flex items-center justify-center p-4">
+                            <iframe
+                                src={`${activeResume.url}#toolbar=0`}
+                                className="w-full h-[70vh] rounded border border-bg-elevated"
+                                title={activeResume.title}
+                            />
+                        </div>
                     </div>
-                    <div className="flex-grow bg-bg-surface flex items-center justify-center p-4">
-                        <iframe
-                            src="resume.pdf#toolbar=0"
-                            className="w-full h-[70vh] rounded shadow-2xl border border-bg-elevated"
-                            title="Resume Preview"
-                        />
-                    </div>
-                </div>
+                )}
             </Modal>
 
-            {/* Form Success Feedback */}
             <Toast
-                isVisible={isSubmitted}
-                onClose={() => setIsSubmitted(false)}
-                message="Message sent successfully!"
+                isVisible={Boolean(toastMessage)}
+                onClose={() => setToastMessage('')}
+                message={toastMessage}
             />
         </section>
     );

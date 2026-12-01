@@ -18,15 +18,33 @@
         "title": {
             "type": "string"
         },
+        "title_es": {
+            "type": "string"
+        },
+        "contextBadge": {
+            "type": "string"
+        },
+        "contextBadge_es": {
+            "type": "string"
+        },
         "description": {
+            "type": "string"
+        },
+        "description_es": {
             "type": "string"
         },
         "long_description": {
             "type": "string"
         },
+        "long_description_es": {
+            "type": "string"
+        },
         "category": {
             "type": "string",
             "enum": [
+                "Operations & ERP",
+                "Applied AI & Tooling",
+                "Full-Stack & Desktop",
                 "Operations & Backend",
                 "Game Systems & Architecture",
                 "Web Architecture & Tools",
@@ -56,7 +74,16 @@
                 "type": "string"
             }
         },
+        "metrics_es": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
         "thumbnail": {
+            "type": "string"
+        },
+        "secondaryImage": {
             "type": "string"
         },
         "featured": {
@@ -69,6 +96,9 @@
                     "type": "string"
                 },
                 "demo": {
+                    "type": "string"
+                },
+                "release": {
                     "type": "string"
                 }
             }

@@ -1,31 +1,31 @@
 {
     "colors": {
-        "bg": "#0f172a",
-        "card": "#1e293b",
+        "bg": "#0b0f14",
+        "card": "#111722",
         "text": {
-            "primary": "#f1f5f9",
-            "secondary": "#94a3b8"
+            "primary": "#f3f4f6",
+            "secondary": "#9ca3af"
         },
-        "accent": "#2dd4bf"
+        "accent": "#3b82f6"
     },
     "typography": {
         "fontSans": [
-            "Inter",
+            "Plus Jakarta Sans",
             "system-ui"
         ],
         "fontMono": [
-            "Fira Code",
+            "IBM Plex Mono",
             "monospace"
         ]
     },
     "animation": {
         "durations": {
-            "fast": "0.2s",
-            "normal": "0.5s",
-            "slow": "0.8s"
+            "fast": "0.15s",
+            "normal": "0.25s",
+            "slow": "0.4s"
         },
         "easings": {
-            "default": "ease-out"
+            "default": "cubic-bezier(0.22, 1, 0.36, 1)"
         }
     }
 }

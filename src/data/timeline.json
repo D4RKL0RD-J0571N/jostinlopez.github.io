@@ -1,30 +1,88 @@
 [
   {
-    "id": "milestone-1",
-    "period": "2024 — Present",
-    "title": "Principal Systems & Automation Architect — ReconcileAI & Enterprise AI",
-    "description": "Engineered enterprise-grade operations automation engines, including ReconcileAI (3-Way Supply Chain Reconciliation Copilot) with heuristic BOM curve verification, self-healing Excel VBA recovery, and portable distributions. Architected Human-in-the-Loop LLM orchestrators with deterministic safety guardrails and real-time WebSocket approval queues.",
-    "isCurrent": true
+    "id": "ekono-inventory-analyst",
+    "period": "Sep 2026 — Present",
+    "period_es": "Sep 2026 — Presente",
+    "title": "Inventory Analyst",
+    "title_es": "Analista de Inventarios",
+    "company": "Tiendas Ekono",
+    "location": "San José, Costa Rica",
+    "isCurrent": true,
+    "description": "Promoted to Inventory Analyst (Oct 2026 — Present) after starting as E-commerce Order Picker (Sep 2026 — Oct 2026). Manage import receiving controls, ERP traceability, and financial discrepancy documentation.",
+    "description_es": "Promovido a Analista de Inventarios (Oct 2026 — Presente) tras iniciar como E-commerce Order Picker (Sep 2026 — Oct 2026). Gestión de controles de recepción de importaciones, trazabilidad ERP y análisis de diferencias.",
+    "highlights": [
+      "Manage import container receiving controls, Purchase Order (43) and nationalization invoice (41) tracking, Handling Unit verification, and DUA documentation workflows.",
+      "Operate daily SAP S/4HANA and Embedded EWM workflows via SAP GUI 7.00, executing goods movements 101 and 641 and transaction audits across ME80FN, SE16N, and MB51.",
+      "Maintain Excel operational reconciliation controls, purchase order balance tracking, variance analysis, and supplier credit note (NCR) documentation.",
+      "Identify recurring manual reconciliation bottlenecks and data-integrity failure modes, directly informing independently built open-source automation tools."
+    ],
+    "highlights_es": [
+      "Control operativo de recepción de contenedores de importación, seguimiento de órdenes de compra (43), facturas de nacionalización (41), Handling Units y documentación DUA.",
+      "Operación diaria en SAP S/4HANA y Embedded EWM mediante SAP GUI 7.00, ejecutando movimientos 101 y 641 y consultas operativas en ME80FN, SE16N y MB51.",
+      "Mantenimiento de controles de conciliación operativa en Excel, seguimiento de saldos de órdenes de compra, análisis de discrepancias y notas de crédito a proveedor (NCR).",
+      "Detección de cuellos de botella y fallos recurrentes de integridad de datos, sirviendo de base para desarrollar herramientas open-source deterministas de forma independiente."
+    ]
   },
   {
-    "id": "milestone-2",
-    "period": "2023 — Present",
-    "title": "Game Systems & Architecture Specialist — Spec-Driven Game Engines",
-    "description": "Formulated the Spec-Driven Development (SDD) game engine template across 14 audited Unity projects. Decoupled pure C# domain logic from UnityEngine dependencies for isolated NUnit unit testing, implemented Service Locator / IoC patterns, and authored custom HLSL distance-field sonar shaders.",
-    "isCurrent": false
+    "id": "extremetech-support-advisor",
+    "period": "Nov 2023 — Jun 2025",
+    "period_es": "Nov 2023 — Jun 2025",
+    "title": "Customer Support & Technical Advisor",
+    "title_es": "Asesor Técnico y Soporte al Cliente",
+    "company": "ExtremeTech",
+    "location": "Heredia, Costa Rica",
+    "isCurrent": false,
+    "description": "Resolved hardware, Windows OS, networking, and VoIP incidents while helping standardize procedures for the company's first dedicated technical support division.",
+    "description_es": "Diagnóstico y resolución de incidentes de hardware, Windows, redes y telefonía VoIP, contribuyendo a estandarizar la primera división dedicada de soporte técnico de la empresa.",
+    "highlights": [
+      "Diagnosed Windows hardware, software, networking, and VoIP (MicroSIP) connectivity incidents across high-volume phone and remote support sessions using structured root-cause analysis.",
+      "Authored internal troubleshooting guides and resolution templates adopted across the support team to standardize onboarding and diagnostics.",
+      "Mentored and guided incoming support personnel on diagnostic procedures and technical escalation standards."
+    ],
+    "highlights_es": [
+      "Diagnóstico por análisis de causa raíz de incidentes de hardware Windows, software, redes y VoIP (MicroSIP) en sesiones telefónicas y remotas de alto volumen.",
+      "Redacción de guías internas de resolución y plantillas adoptadas por el equipo para estandarizar flujos de diagnóstico.",
+      "Mentoría y acompañamiento a personal técnico entrante sobre procedimientos de diagnóstico y escalamiento."
+    ]
   },
   {
-    "id": "milestone-3",
-    "period": "2022 — 2024",
-    "title": "Full-Stack Web Architect & Open-Source Tooling",
-    "description": "Shipped resilient, high-concurrency web applications including NebulaView (Next.js, Supabase, Redis edge caching, multi-provider streaming fallbacks), modular TypeScript REST toolkits (ResourceManager), and engine plugins hooking directly into runtime interpreters.",
-    "isCurrent": false
+    "id": "ai-data-annotation-contractor",
+    "period": "2023",
+    "period_es": "2023",
+    "title": "AI / Computer Vision Data Annotation Contractor",
+    "title_es": "Contratista de Anotación de Datos IA / Visión por Computadora",
+    "company": "Confidential Client (Project-Based)",
+    "location": "Remote",
+    "isCurrent": false,
+    "description": "Produced and audited multi-frame computer vision training annotations for autonomous and robotic perception datasets.",
+    "description_es": "Producción y auditoría de anotaciones secuenciales de visión por computadora para conjuntos de datos de percepción autónoma y robótica.",
+    "highlights": [
+      "Created pixel-level segmentation masks, object classifications, bounding labels, and multi-frame tracking annotations across outdoor autonomous and indoor robotic perception video datasets.",
+      "Audited and corrected sequence annotations against strict project quality rubrics while working independently."
+    ],
+    "highlights_es": [
+      "Generación de máscaras de segmentación, clasificación de objetos, cajas delimitadoras y seguimiento multiframe en video para percepción autónoma y robótica.",
+      "Auditoría y corrección de secuencias bajo rúbricas estrictas de calidad trabajando de forma autónoma."
+    ]
   },
   {
-    "id": "milestone-4",
-    "period": "Foundations & Applied Research",
-    "title": "Computer Systems Engineering & Technical Artistry",
-    "description": "Blended university studies in Computer Systems Engineering (Universidad Fidélitas) and Visual Design/Animation (Universidad Veritas) with rigorous autodidactic research in systems architecture, data structures, and production-grade pipeline engineering.",
-    "isCurrent": false
+    "id": "prior-retail-hospitality-ops",
+    "period": "Jan 2018 — Nov 2023",
+    "period_es": "Ene 2018 — Nov 2023",
+    "title": "Operations, Inventory & Service Roles",
+    "title_es": "Roles Previos en Operaciones, Inventario y Servicio",
+    "company": "Caccio's Rock Bar-Restaurant (2022–2023) · Almacenes SIMAN (2018–2020)",
+    "location": "San José, Costa Rica",
+    "isCurrent": false,
+    "description": "Earlier operational roles building inventory discipline, process documentation, and shift leadership.",
+    "description_es": "Experiencia operativa previa desarrollando disciplina en inventarios, documentación de procesos y coordinación de turnos.",
+    "highlights": [
+      "Caccio's Rock Bar-Restaurant (Jan 2022 — Nov 2023): Progressed from kitchen operations to bar operations lead; documented inventory and cash-handling procedures, trained staff, and coordinated shifts.",
+      "Almacenes SIMAN (Jan 2018 — Dec 2020): Supported high-volume retail logistics, inventory handling, and general facility maintenance across Curridabat and Escazú stores."
+    ],
+    "highlights_es": [
+      "Caccio's Rock Bar-Restaurant (Ene 2022 — Nov 2023): Ascenso desde operaciones de cocina a encargado de barra; documentación de procedimientos de inventario y caja, capacitación y coordinación de turnos.",
+      "Almacenes SIMAN (Ene 2018 — Dic 2020): Apoyo en logística comercial de alto volumen, manejo de inventarios y mantenimiento general en sedes de Curridabat y Escazú."
+    ]
   }
 ]

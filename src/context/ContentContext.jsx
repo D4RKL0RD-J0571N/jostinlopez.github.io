@@ -3,8 +3,22 @@ import initialProjects from '../data/projects.json';
 import initialTimeline from '../data/timeline.json';
 import initialGallery from '../data/gallery.json';
 import { hexToRgbChannels } from '../utils/applyTheme';
+import { APP_CONFIG } from '../config/constants';
 
 const ContentContext = createContext();
+
+const DEFAULT_SECTION_ORDER = ['hero', 'about', 'projects', 'timeline', 'contact'];
+
+const DEFAULT_SETTINGS = {
+    accentColor: '#3b82f6',
+    fontHeading: 'Plus Jakarta Sans',
+    fontBody: 'Plus Jakarta Sans',
+    formEndpoint: '',
+    email: APP_CONFIG.email,
+    github: APP_CONFIG.socials.github,
+    linkedin: APP_CONFIG.socials.linkedin,
+    resumeUrl: APP_CONFIG.resumePath
+};
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useContent = () => {
@@ -16,7 +30,6 @@ export const useContent = () => {
 };
 
 export const ContentProvider = ({ children }) => {
-    // Helper for safe parsing
     const safeParse = (key, fallback, validator = (val) => val) => {
         try {
             const saved = localStorage.getItem(key);
@@ -29,65 +42,49 @@ export const ContentProvider = ({ children }) => {
         }
     };
 
-    // Initialize Projects State with smart migration for newly registered projects
     const [projects, setProjects] = useState(() => {
         const saved = safeParse('portfolio_projects', initialProjects, Array.isArray);
-        const hasReconcile = Array.isArray(saved) && saved.some(p => p.id === 'reconcile-ai');
-        return hasReconcile ? saved : initialProjects;
+        const hasV3Anchor = Array.isArray(saved) && saved.some(p => p.id === 'cleardock-3way-reconciliation');
+        return hasV3Anchor ? saved : initialProjects;
     });
 
-    // Initialize Timeline State
-    const [timeline, setTimeline] = useState(() => { const saved = safeParse('portfolio_timeline', initialTimeline, Array.isArray); return (Array.isArray(saved) && saved.some(t => t.id === 'milestone-1')) ? saved : initialTimeline; });
+    const [timeline, setTimeline] = useState(() => {
+        const saved = safeParse('portfolio_timeline', initialTimeline, Array.isArray);
+        const hasV3Timeline = Array.isArray(saved) && saved.some(t => t.id === 'ekono-inventory-analyst');
+        return hasV3Timeline ? saved : initialTimeline;
+    });
 
-    // Initialize Gallery State
-    const [gallery, setGallery] = useState(() => { const saved = safeParse('portfolio_gallery', initialGallery, Array.isArray); return (Array.isArray(saved) && saved.some(g => g.id === 'showcase-reconcile')) ? saved : initialGallery; });
+    const [gallery, setGallery] = useState(() => {
+        const saved = safeParse('portfolio_gallery', initialGallery, Array.isArray);
+        return Array.isArray(saved) ? saved : initialGallery;
+    });
 
-    // Initialize Section Order
     const [sectionOrder, setSectionOrder] = useState(() => {
-        const defaultOrder = ['hero', 'about', 'projects', 'timeline', 'gallery', 'contact'];
-        const saved = safeParse('portfolio_section_order', defaultOrder, Array.isArray);
-
-        // Data Migration: Ensure all new default sections exist in the saved order
-        const missingSections = defaultOrder.filter(section => !saved.includes(section));
-        if (missingSections.length > 0) {
-            const newOrder = [...saved];
-
-            // Smart placement for Timeline: After 'projects'
-            if (missingSections.includes('timeline')) {
-                const projectsIndex = newOrder.indexOf('projects');
-                if (projectsIndex !== -1) {
-                    newOrder.splice(projectsIndex + 1, 0, 'timeline');
-                } else {
-                    newOrder.splice(2, 0, 'timeline'); // Fallback position
-                }
-            }
-
-            // Append any other missing sections
-            missingSections
-                .filter(s => s !== 'timeline')
-                .forEach(s => newOrder.push(s));
-
-            return newOrder;
-        }
-        return saved;
+        const saved = safeParse('portfolio_section_order', DEFAULT_SECTION_ORDER, Array.isArray);
+        const cleaned = saved.filter(section => section !== 'gallery');
+        const missing = DEFAULT_SECTION_ORDER.filter(section => !cleaned.includes(section));
+        return missing.length > 0 ? DEFAULT_SECTION_ORDER : cleaned;
     });
 
-    const [globalSettings, setGlobalSettings] = useState(() =>
-        safeParse('portfolio_settings', {
-            accentColor: '#14b8a6',
-            fontHeading: 'Inter',
-            fontBody: 'Inter',
-            formEndpoint: '',
-            email: 'jostinlopezsobalbarro@gmail.com',
-            github: 'https://github.com/D4RKL0RD-J0571N',
-            linkedin: 'https://www.linkedin.com/in/jostin-lopez-b761261bb/',
-            resumeUrl: '/resume.pdf'
-        }, (val) => typeof val === 'object' && val !== null)
-    );
+    const [globalSettings, setGlobalSettings] = useState(() => {
+        const saved = safeParse('portfolio_settings', DEFAULT_SETTINGS, (val) => typeof val === 'object' && val !== null);
+        // Migrate legacy default accent or placeholder email cleanly
+        const migratedEmail = !saved.email || saved.email === 'contact@jostinlopez.com'
+            ? DEFAULT_SETTINGS.email
+            : saved.email;
+        const migratedAccent = saved.accentColor === '#14b8a6'
+            ? DEFAULT_SETTINGS.accentColor
+            : (saved.accentColor || DEFAULT_SETTINGS.accentColor);
+        return {
+            ...DEFAULT_SETTINGS,
+            ...saved,
+            email: migratedEmail,
+            accentColor: migratedAccent
+        };
+    });
 
     const [legalModal, setLegalModal] = useState({ isOpen: false, title: '', content: '' });
 
-    // Persist to LocalStorage whenever state changes
     useEffect(() => {
         localStorage.setItem('portfolio_projects', JSON.stringify(projects));
     }, [projects]);
@@ -106,13 +103,10 @@ export const ContentProvider = ({ children }) => {
 
     useEffect(() => {
         localStorage.setItem('portfolio_settings', JSON.stringify(globalSettings));
-        // Real-time CSS Variable Injection with RGB support
         if (globalSettings.accentColor) {
             document.documentElement.style.setProperty('--accent-rgb', hexToRgbChannels(globalSettings.accentColor));
         }
     }, [globalSettings]);
-
-    // --- Project Actions ---
 
     const addProject = (project) => {
         setProjects(prev => [project, ...prev]);
@@ -123,7 +117,6 @@ export const ContentProvider = ({ children }) => {
     };
 
     const deleteProject = (id) => {
-        console.log('[ContentContext] Deleting project:', id);
         setProjects(prev => prev.filter(p => String(p.id) !== String(id)));
     };
 
@@ -141,8 +134,6 @@ export const ContentProvider = ({ children }) => {
             return newProjects;
         });
     };
-
-    // --- Section Actions ---
 
     const moveSection = (sectionId, direction) => {
         setSectionOrder(prev => {
@@ -163,22 +154,12 @@ export const ContentProvider = ({ children }) => {
         setGlobalSettings(prev => ({ ...prev, ...newSettings }));
     };
 
-    // --- Data Reset (Emergency Hatch) ---
     const resetData = () => {
         setProjects(initialProjects);
         setTimeline(initialTimeline);
         setGallery(initialGallery);
-        setSectionOrder(['hero', 'about', 'projects', 'timeline', 'gallery', 'contact']);
-        setGlobalSettings({
-            accentColor: '#14b8a6',
-            fontHeading: 'Inter',
-            fontBody: 'Inter',
-            formEndpoint: '',
-            email: 'jostinlopezsobalbarro@gmail.com',
-            github: 'https://github.com/D4RKL0RD-J0571N',
-            linkedin: 'https://www.linkedin.com/in/jostin-lopez-b761261bb/',
-            resumeUrl: '/resume.pdf'
-        });
+        setSectionOrder(DEFAULT_SECTION_ORDER);
+        setGlobalSettings(DEFAULT_SETTINGS);
         localStorage.removeItem('portfolio_projects');
         localStorage.removeItem('portfolio_timeline');
         localStorage.removeItem('portfolio_gallery');

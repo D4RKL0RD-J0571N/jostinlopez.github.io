@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#0b0f14"/>
+  <rect x="24" y="24" width="912" height="492" rx="12" fill="#111722" stroke="#1f2937" stroke-width="1.5"/>
+
+  <text x="56" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#60a5fa" letter-spacing="1.2">LUMINA ENGINE · COMPLIANCE &amp; LLM ORCHESTRATION</text>
+  <text x="56" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#f3f4f6">Tripartite Prompt Isolation &amp; Real-Time Guardrails</text>
+  <text x="56" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#9ca3af">L1/L2/L3 context separation, deterministic compliance scanning, regex PII scrubbing, and SSE streaming</text>
+
+  <!-- Node 1 -->
+  <rect x="56" y="182" width="250" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="76" y="202" width="136" height="24" rx="4" fill="#172554" stroke="#1d4ed8" stroke-width="1"/>
+  <text x="144" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#93c5fd" text-anchor="middle">CLIENT + EDGE API</text>
+  <text x="76" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">React + Deno Edge</text>
+  <text x="76" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Domain Persona Routing</text>
+  <text x="76" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• L1 System Safety Base</text>
+  <text x="76" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• L2 Isolated Brand Rules</text>
+  <text x="76" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• L3 Grounded Context</text>
+  <text x="76" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#60a5fa">Vercel + Supabase</text>
+
+  <path d="M 316 300 L 348 300" stroke="#3b82f6" stroke-width="2"/>
+  <polygon points="354,300 344,295 344,305" fill="#3b82f6"/>
+
+  <!-- Node 2 -->
+  <rect x="358" y="182" width="244" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="378" y="202" width="150" height="24" rx="4" fill="#064e3b" stroke="#047857" stroke-width="1"/>
+  <text x="453" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#6ee7b7" text-anchor="middle">GUARDRAIL PIPELINE</text>
+  <text x="378" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">Compliance Engine</text>
+  <text x="378" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Security &amp; Policy Scan</text>
+  <text x="378" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Legal / Medical Checks</text>
+  <text x="378" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Bleed-Through Guard</text>
+  <text x="378" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Regex PII Redaction</text>
+  <text x="378" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#34d399">Deterministic Pre/Post</text>
+
+  <path d="M 612 300 L 644 300" stroke="#3b82f6" stroke-width="2"/>
+  <polygon points="650,300 640,295 640,305" fill="#3b82f6"/>
+
+  <!-- Node 3 -->
+  <rect x="654" y="182" width="250" height="236" rx="10" fill="#0f151f" stroke="#263244" stroke-width="1.5"/>
+  <rect x="674" y="202" width="150" height="24" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="749" y="218" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#cbd5e1" text-anchor="middle">INFERENCE + METRICS</text>
+  <text x="674" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f3f4f6">FastAPI &amp; Telemetry</text>
+  <text x="674" y="286" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Per-Chunk SSE Stream</text>
+  <text x="674" y="312" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• LM Studio / Local LLM</text>
+  <text x="674" y="338" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Violation Audit Log</text>
+  <text x="674" y="364" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">• Prometheus Metrics</text>
+  <text x="674" y="396" font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">Docker · pytest · Vitest</text>
+
+  <rect x="56" y="446" width="848" height="40" rx="6" fill="#0b0f14" stroke="#1f2937" stroke-width="1"/>
+  <text x="76" y="471" font-family="ui-monospace, monospace" font-size="12" fill="#9ca3af">LIVE DEMO: <tspan fill="#60a5fa">lumina-engine-two.vercel.app</tspan>   ·   STACK: <tspan fill="#e5e7eb">React · TypeScript · Deno Edge · FastAPI · Docker · Prometheus</tspan></text>
+</svg>

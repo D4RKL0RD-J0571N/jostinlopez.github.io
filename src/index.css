@@ -4,37 +4,36 @@
 
 :root {
   /* Colors */
-  /* RGB Channels for dynamic utilities */
-  --bg-base-rgb: 15 23 42;
-  --bg-surface-rgb: 30 41 59;
-  --bg-elevated-rgb: 51 65 85;
-  --bg-hover-rgb: 71 85 105;
-  --accent-rgb: 45 212 191;
+  --bg-base-rgb: 11 15 20;
+  --bg-surface-rgb: 17 23 34;
+  --bg-elevated-rgb: 31 41 55;
+  --bg-hover-rgb: 55 65 81;
+  --accent-rgb: 59 130 246;
 
   --bg-base: rgb(var(--bg-base-rgb));
-  --bg-surface: rgba(var(--bg-surface-rgb), 0.5);
+  --bg-surface: rgb(var(--bg-surface-rgb));
   --bg-elevated: rgb(var(--bg-elevated-rgb));
   --bg-hover: rgb(var(--bg-hover-rgb));
   --accent: rgb(var(--accent-rgb));
-  --accent-hover: #14b8a6;
-  --accent-glow: rgba(var(--accent-rgb), 0.2);
+  --accent-hover: #2563eb;
+  --accent-glow: rgba(var(--accent-rgb), 0.14);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
 
   /* Typography */
-  --font-base: 'Inter', system-ui, sans-serif;
-  --font-mono: 'Fira Code', monospace;
+  --font-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Standard settings */
   font-family: var(--font-base);
-  line-height: 1.5;
+  line-height: 1.6;
   color-scheme: dark;
 
   /* Fluid Header Clamp */
-  --h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  --h2: clamp(2rem, 4vw + 1rem, 3.5rem);
-  --h3: clamp(1.5rem, 3vw + 1rem, 2.5rem);
+  --h1: clamp(2.125rem, 3.6vw + 1rem, 3.5rem);
+  --h2: clamp(1.625rem, 2.2vw + 1rem, 2.25rem);
+  --h3: clamp(1.25rem, 1.5vw + 0.75rem, 1.5rem);
 }
 
 * {
@@ -51,11 +50,10 @@ html {
 
 :focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.4);
+  box-shadow: 0 0 0 2px rgb(var(--bg-base-rgb)), 0 0 0 4px rgba(var(--accent-rgb), 0.7);
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   ::before,
   ::after {
@@ -74,42 +72,39 @@ input,
 textarea,
 select {
   font-size: 16px !important;
-  /* Prevent iOS zoom */
 }
 
 @layer components {
   .glass-card {
-    @apply backdrop-blur-md rounded-2xl border shadow-xl overflow-hidden transition-all;
+    @apply rounded-xl border transition-colors;
     background-color: var(--bg-surface);
     border-color: var(--bg-elevated);
   }
 
   .surface-subtle {
-    @apply backdrop-blur-md rounded-xl border shadow-lg overflow-hidden transition-all;
-    background-color: rgba(15, 23, 42, 0.4);
+    @apply rounded-xl border transition-colors;
+    background-color: rgba(17, 23, 34, 0.7);
     border-color: var(--bg-elevated);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center px-8 py-4 font-bold rounded-lg transition-all active:scale-95 shadow-lg;
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-lg transition-colors;
     background-color: var(--accent);
-    color: var(--bg-base);
-    box-shadow: 0 4px 14px 0 var(--accent-glow);
+    color: #ffffff;
   }
 
   .btn-primary:hover {
     background-color: var(--accent-hover);
-    transform: translateY(-2px);
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center px-8 py-4 border font-bold rounded-lg transition-all active:scale-95;
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold border rounded-lg transition-colors;
     border-color: var(--bg-elevated);
-    color: var(--text-secondary);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
   }
 
   .btn-ghost:hover {
-    background-color: var(--bg-surface);
     border-color: var(--accent);
     color: var(--accent);
   }
@@ -123,15 +118,6 @@ body {
   overflow-x: hidden;
 }
 
-@media (hover: none) {
-
-  .btn-primary:hover,
-  .btn-ghost:hover {
-    transform: none !important;
-  }
-}
-
-/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

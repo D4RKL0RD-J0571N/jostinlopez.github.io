@@ -1,89 +1,159 @@
 {
     "nav": {
-        "about": "Sobre Mí",
+        "about": "Perfil",
         "projects": "Proyectos",
-        "expertise": "Expertise",
-        "creative": "Showcase Técnico",
+        "experience": "Experiencia",
         "contact": "Contacto",
-        "editMode": "Modo Edición",
-        "privacy": "Política de Privacidad",
-        "terms": "Términos de Servicio"
+        "privacy": "Privacidad",
+        "terms": "Términos",
+        "toggleLang": "Cambiar idioma"
     },
     "hero": {
-        "name": "Jostin López (J0571N)",
-        "titles": [
-            "Arquitecto de Sistemas & Videojuegos",
-            "Automatización de Operaciones & Backend",
-            "Ingeniero Full-Stack Web"
-        ],
-        "subtitle": "Diseño y construyo motores de automatización empresarial, arquitecturas modulares desacopladas en C#/Unity y aplicaciones web de alto rendimiento orientadas a datos.",
-        "ctaPrimary": "Explorar Proyectos",
-        "ctaSecondary": "Descargar Currículum",
-        "scroll": "Desplazarse"
+        "location": "San José, Costa Rica (GMT-6) · Remoto / Híbrido",
+        "name": "Jostin López",
+        "role": "Ingeniero de Software y Automatización Operativa",
+        "headline": "Software empresarial determinista, automatización ERP y sistemas de IA supervisados.",
+        "subtitle": "Combino desarrollo full-stack en TypeScript/React, C#/.NET 9 y Python/FastAPI con experiencia operativa diaria en SAP S/4HANA y EWM. Transformo cuellos de botella de compras, aduanas y conciliación en herramientas probadas y mantenibles.",
+        "ctaPrimary": "Ver Proyectos",
+        "ctaSecondary": "Descargar CV",
+        "highlights": {
+            "stack": "TypeScript · C# .NET 9 · Python",
+            "domain": "Flujos SAP S/4HANA y EWM",
+            "ai": "Guardrails y Orquestación HITL"
+        }
     },
     "about": {
-        "heading": "Sobre Mí",
-        "content": "Soy un ingeniero de software y arquitecto de sistemas enfocado en la construcción de soluciones técnicas robustas, modulares y de alto impacto. Mi experiencia abarca el desarrollo de motores de conciliación y auditoría logística para operaciones empresariales complejas (ReconcileAI), la orquestación de modelos de IA con guardrails deterministas y supervisión humana (HITL), y el diseño de arquitecturas de videojuegos desacopladas (Pure C# Domain, Service Locator, Event Bus y herramientas de editor en Unity 6). Priorizo el diseño guiado por especificaciones (SDD), el código testeable y la observabilidad operativa.",
-        "skills": {
-            "engineering": "Arquitectura de Software",
-            "ai": "Operaciones & IA Backend",
-            "games": "Sistemas de Videojuegos",
-            "systems": "Desarrollo Web Moderno"
-        },
-        "techDetails": {
-            "engineering": "Clean Arch, SDD, Patrones IoC",
-            "ai": "Python, FastAPI, Streamlit, Local LLMs",
-            "games": "C#, Unity 6, HLSL, ScriptableObjects",
-            "systems": "React 19, TypeScript, Next.js, Tailwind"
-        },
-        "systemStatus": {
-            "online": "Sistema_En_Línea",
-            "ready": "Listo para Producción"
-        }
+        "heading": "Perfil y Stack Técnico",
+        "lead": "Desarrollador de software respaldado por experiencia real en inventarios empresariales y soporte técnico.",
+        "p1": "Actualmente trabajo como Analista de Inventarios en Tiendas Ekono (San José, Costa Rica), operando flujos diarios en SAP S/4HANA y Embedded EWM, controles de contenedores de importación, documentación aduanera y conciliaciones operativas.",
+        "p2": "De forma independiente diseño y publico aplicaciones web full-stack, herramientas de escritorio en .NET 9, procesadores OpenXML y aplicaciones con LLMs regulados por guardrails y pruebas automatizadas. Todos los sistemas logísticos en mi GitHub son proyectos independientes open-source con datos sintéticos de demostración, no herramientas desplegadas por un empleador.",
+        "stackHeading": "Stack Técnico Principal",
+        "groups": [
+            {
+                "title": "Lenguajes",
+                "items": "TypeScript, C#, Python, JavaScript, SQL, HTML5, CSS3"
+            },
+            {
+                "title": "Frontend y Escritorio",
+                "items": "React 19, Next.js 14, Vite, Tailwind CSS, WPF/MVVM (.NET 9), Dockview, Tauri v2, PWA"
+            },
+            {
+                "title": "Backend y Datos",
+                "items": ".NET 9 (Clean Architecture), FastAPI, Express, Node.js, SQLite WAL/FTS5, PostgreSQL, Supabase RLS, Docker"
+            },
+            {
+                "title": "Pipelines de Datos y ERP",
+                "items": "DocumentFormat.OpenXml, SheetJS, ExcelJS, JSZip, verificación SHA-256, SAP GUI 7.00 (ME80FN, SE16N, MB51, 101/641)"
+            },
+            {
+                "title": "IA Aplicada y Herramientas",
+                "items": "Ollama, LM Studio, MCP (stdio), guardrails deterministas, redacción PII con regex, colas HITL, Qdrant"
+            },
+            {
+                "title": "Pruebas y Entrega",
+                "items": "xUnit, pytest, Vitest, Node test runner, Playwright E2E, GitHub Actions CI, releases reproducibles"
+            }
+        ]
     },
     "projects": {
-        "featured": "Proyectos Destacados",
-        "index": "Índice de Proyectos",
+        "heading": "Proyectos de Ingeniería Seleccionados",
+        "subtitle": "Repositorios open-source con pruebas automatizadas, integración continua y separación clara de dominio.",
+        "additionalHeading": "Otros Repositorios de Ingeniería",
         "categories": {
-            "all": "Todos los Proyectos",
-            "operations": "Operaciones & Backend",
-            "games": "Sistemas & Videojuegos",
-            "web": "Web & Herramientas"
+            "all": "Todos",
+            "operations": "Operaciones y ERP",
+            "ai": "IA Aplicada y Tooling",
+            "fullstack": "Full-Stack y Escritorio"
         },
-        "viewCode": "Ver Código",
-        "details": "Detalles",
-        "metrics": "Impacto y Métricas Técnicas",
+        "viewCode": "Código Fuente",
+        "viewRelease": "Release",
+        "details": "Arquitectura y Detalles",
+        "metrics": "Aspectos Técnicos Verificados",
+        "previewPrimary": "Vista Principal",
+        "previewSecondary": "Vista de Detalle",
         "modal": {
-            "close": "Cerrar",
-            "techStack": "Stack Tecnológico",
-            "liveDemo": "Ver Demo en Vivo"
+            "close": "Cerrar ventana",
+            "techStack": "Tecnologías",
+            "liveDemo": "Demo en Vivo"
         }
     },
-    "timeline": { "title": "Hitos de Ingeniería y Arquitectura" }, "gallery": {
-        "title": "Showcase Técnico & Arquitectura",
-        "subtitle": "Diagramas de flujo, arquitecturas de sistemas e ingeniería de motores interactivos.",
-        "disclaimer": "Muestra técnica de sistemas construidos con C#, Python, React y Unity."
+    "experience": {
+        "heading": "Experiencia y Educación",
+        "subtitle": "Trayectoria laboral real en operaciones y soporte técnico combinada con ingeniería de software independiente.",
+        "workHeading": "Experiencia Laboral",
+        "educationHeading": "Educación y Formación Técnica",
+        "languagesHeading": "Idiomas",
+        "currentBadge": "Actual",
+        "education": [
+            {
+                "title": "Ingeniería en Sistemas de Computación (Cursos Universitarios, Pausado)",
+                "institution": "Universidad Fidélitas",
+                "detail": "Cursos universitarios aprobados hacia la carrera; sin título universitario completado."
+            },
+            {
+                "title": "Animación y Diseño Visual (Cursos Universitarios, Incompleto)",
+                "institution": "Universidad LCI Veritas",
+                "detail": "Estudios universitarios complementarios en diseño visual y producción 2D/3D."
+            },
+            {
+                "title": "CCNAv7: Introduction to Networks (Curso)",
+                "institution": "Cisco Networking Academy",
+                "detail": "TCP/IP, IPv4/IPv6, modelo OSI, fundamentos de routing/switching y diagnóstico de redes."
+            }
+        ],
+        "languages": [
+            {
+                "name": "Español",
+                "level": "Nativo"
+            },
+            {
+                "name": "Inglés",
+                "level": "C1 Lectura, Escritura y Comprensión Auditiva · Oral Básico/En desarrollo (fluido en documentación técnica y colaboración asíncrona)"
+            }
+        ]
     },
     "contact": {
-        "heading": "Ponte en Contacto",
-        "message": "Abierto a roles de ingeniería de alto impacto, consultoría de arquitectura o proyectos complejos en videojuegos, backend y automatización. Contáctame directamente por correo o LinkedIn.",
-        "emailLabel": "Envíame un correo",
-        "emailAction": "Clic para copiar correo",
-        "resumeLabel": "Currículum",
-        "resumeAction": "Descargar Versión PDF",
+        "heading": "Contacto y Currículum",
+        "message": "Disponible para roles remotos o híbridos en Ingeniería de Software (Full-Stack / Escritorio / IA Aplicada) y Automatización de Operaciones y ERP.",
+        "emailLabel": "Correo Directo",
+        "emailCopy": "Copiar correo",
+        "emailCopied": "Copiado",
+        "openMail": "Redactar correo",
+        "cvHeading": "Currículum por Especialidad",
+        "cvSubtext": "Elige la versión de CV alineada al puesto (datos de contacto completos incluidos en el PDF).",
+        "cvSoftware": {
+            "title": "CV Software e IA Aplicada",
+            "subtitle": "TypeScript/React, C#/.NET 9, Python/FastAPI, MCP y Guardrails",
+            "preview": "Vista previa",
+            "download": "Descargar PDF"
+        },
+        "cvOperations": {
+            "title": "CV Operaciones y Automatización ERP",
+            "subtitle": "Flujos SAP S/4HANA y EWM, Conciliación 3-Way y Excel/OpenXML",
+            "preview": "Vista previa",
+            "download": "Descargar PDF"
+        },
         "form": {
+            "heading": "Enviar Mensaje",
             "name": "Nombre",
+            "namePlaceholder": "Tu nombre",
             "email": "Correo Electrónico",
+            "emailPlaceholder": "tu@empresa.com",
             "message": "Mensaje",
-            "send": "Enviar Mensaje"
+            "messagePlaceholder": "Puesto, proyecto o consulta...",
+            "send": "Enviar Mensaje",
+            "sending": "Enviando...",
+            "sent": "¡Mensaje enviado correctamente!",
+            "mailtoHint": "Al enviar se abrirá tu cliente de correo dirigido a jostinlopezsobalbarro@gmail.com.",
+            "mailtoLaunched": "Se abrió tu cliente de correo con el borrador del mensaje.",
+            "error": "No se pudo enviar ahora. Por favor escribe directamente a jostinlopezsobalbarro@gmail.com."
         }
     },
     "footer": {
-        "text": "Jostin López. Diseñado con React 19, TailwindCSS y Framer Motion."
+        "text": "Jostin López · San José, Costa Rica · Construido con React, Vite y Tailwind CSS."
     },
     "legal": {
-        "privacy": "Política de Privacidad\n\n1. Resumen\nEste sitio web de portafolio no recopila datos personales, no utiliza cookies de rastreo y no comparte información con terceros. Cualquier información enviada a través del formulario de contacto se utiliza únicamente para fines de comunicación profesional.\n\n2. Enlaces Externos\nEste sitio contiene enlaces a plataformas externas (GitHub, LinkedIn). No nos hacemos responsables de las prácticas de privacidad de esos sitios.",
-        "terms": "Términos de Servicio\n\n1. Uso de Contenido\nTodo el contenido original, incluyendo especificaciones, código fuente y arquitecturas, es propiedad de Jostin López a menos que se indique lo contrario.\n\n2. Descargo de Responsabilidad\nEl contenido proporcionado en este portafolio exhibe trabajo profesional, prototipos y proyectos de ingeniería para evaluación técnica."
+        "privacy": "Política de Privacidad\n\n1. Resumen\nEste portafolio no utiliza cookies de rastreo, analítica invasiva ni comparte datos con terceros. Cualquier mensaje enviado mediante el formulario o correo directo se utiliza únicamente para comunicación profesional.\n\n2. Enlaces Externos\nLos enlaces a GitHub, LinkedIn o demos alojados se rigen por las políticas de privacidad de cada plataforma.",
+        "terms": "Términos de Servicio\n\n1. Proyectos Independientes Open-Source\nTodos los repositorios públicos mostrados son desarrollos independientes con datos de demostración sintéticos o anonimizados y no exponen datos ni sistemas internos de empleadores.\n\n2. Licencias\nCada repositorio especifica su propia licencia open-source (generalmente MIT)."
     }
 }
-

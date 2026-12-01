@@ -197,3 +197,23 @@
 **Why:** Playwright 1.58.1 does not support pre-compiled Chromium packages for Ubuntu 26.04, causing the CI pipeline to fail at browser installation despite successful lint, build, and vitest unit tests.
 **Trade-offs:** Pinning to `ubuntu-24.04` guarantees stable, officially supported package repositories for Playwright without blocking the pipeline.
 **Risks:** None.
+
+---
+
+### 2026-12-01 13:46 — V3-001 Professional Portfolio Redesign, Career Alignment & Dual-Track CV
+**Role:** ARCHITECT / BUILDER
+**Files changed:**
+- `specs/PORTFOLIO_V3_REFACTOR.md`, `audit/DECISIONS.md` (`ADR-003`), `ACTIVE.md`, `tasks/BACKLOG.md`
+- `index.html`, `package.json`, `public/favicon.svg`, `src/i18n.js`, `src/index.css`, `src/config/constants.js`, `src/config/design-tokens.json`, `src/config/design-system.json`
+- `src/config/projects.schema.json`, `src/utils/validation.js`, `src/utils/localization.js`, `src/context/ContentContext.jsx`
+- `src/App.jsx`, `src/components/Navbar.jsx`, `src/components/Hero.jsx`, `src/components/About.jsx`, `src/components/Projects.jsx`, `src/components/ProjectDetailModal.jsx`, `src/components/Timeline.jsx`, `src/components/Contact.jsx`, `src/components/ui/Card.jsx`, `src/components/ui/ScrollProgress.jsx`
+- `src/locales/en/common.json`, `src/locales/es/common.json`
+- `src/data/projects.json`, `src/data/timeline.json`, `src/data/gallery.json`
+- `public/assets/projects/*` (verified repo screenshots and architectural SVG diagrams)
+- `public/resume.md`, `public/resume.pdf`, `public/resume-software-ai.pdf`, `public/resume-operations-erp.pdf`
+- `src/App.test.jsx`, `src/utils/validation.test.js`, `e2e/contact.spec.js`
+
+**What:** Replaced the cyber-themed V2.5 UI with a restrained dark-slate editorial engineering portfolio (`Plus Jakarta Sans` + `IBM Plex Mono`, `#0b0f14`/`#111722`/`#3b82f6`), retired the redundant `Gallery` showcase, integrated verified 2026 flagship projects (`ClearDock`, `OpsFlow 360`, `RADAR Audit & Ledger`, `Mod Localization Workbench`, `Lumina`, `Fulcrum`, `La Mente del Guerrero`, `Enterprise AI CRM`, `The Vault`, `NebulaView`) with real UI screenshots and full EN/ES localization, aligned `Timeline` with authentic work history (Tiendas Ekono, ExtremeTech, AI Annotation, prior ops) plus Education & Languages, replaced simulated contact form behavior with a real `mailto:` fallback, hid the public floating CMS button while lazy-loading `CMSProjectEditor`, and generated two tailored 2-page PDF CVs.
+**Why:** Align the public portfolio and CV materials with actual verified engineering work and real paid roles, eliminate exaggerated titles and placeholder assets, and improve recruiter clarity and bundle performance.
+**Trade-offs:** Removed `gallery` from default `sectionOrder` while keeping legacy context/schema compatibility so existing CMS features and validation tests remain intact.
+**Risks:** None; verified via `npm run lint`, `npx vitest run`, `npm run build`, and headless Chrome Playwright checks.
