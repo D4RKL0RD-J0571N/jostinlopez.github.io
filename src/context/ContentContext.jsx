@@ -7,6 +7,7 @@ import { APP_CONFIG } from '../config/constants';
 
 const ContentContext = createContext();
 
+const CONTENT_SCHEMA_VERSION = '2026-12-01-v3.1';
 const DEFAULT_SECTION_ORDER = ['hero', 'about', 'projects', 'timeline', 'contact'];
 
 const DEFAULT_SETTINGS = {
@@ -43,6 +44,9 @@ export const ContentProvider = ({ children }) => {
     };
 
     const [projects, setProjects] = useState(() => {
+        if (localStorage.getItem('portfolio_content_version') !== CONTENT_SCHEMA_VERSION) {
+            return initialProjects;
+        }
         const saved = safeParse('portfolio_projects', initialProjects, Array.isArray);
         const hasV3Anchor = Array.isArray(saved) && saved.some(p => p.id === 'cleardock-3way-reconciliation');
         return hasV3Anchor ? saved : initialProjects;
@@ -86,6 +90,7 @@ export const ContentProvider = ({ children }) => {
     const [legalModal, setLegalModal] = useState({ isOpen: false, title: '', content: '' });
 
     useEffect(() => {
+        localStorage.setItem('portfolio_content_version', CONTENT_SCHEMA_VERSION);
         localStorage.setItem('portfolio_projects', JSON.stringify(projects));
     }, [projects]);
 

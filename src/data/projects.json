@@ -9,21 +9,21 @@
     "contextBadge_es": "Open Source · v1.0.0",
     "thumbnail": "/assets/projects/cleardock-semaforo.png",
     "secondaryImage": "/assets/projects/cleardock-inspector.png",
-    "description": "Independent open-source suite (React 19/TypeScript, .NET 9 WPF, Python CLI) reconciling Purchase Orders (PO 43), customs invoices (41), and dock QC workbooks with synthetic demo data.",
-    "description_es": "Suite open-source independiente (React 19/TypeScript, .NET 9 WPF, Python CLI) que concilia órdenes de compra (PO 43), facturas aduaneras (41) y conteos de calidad en muelle con datos sintéticos.",
-    "long_description": "ClearDock supersedes my earlier ACR (3-way-inventory-reconciliation) prototype as a unified, privacy-first supply chain audit suite running completely offline. All three editions share identical deterministic business rules: Cardinal Discrepancy accounting (shortages and overages never offset across materials), Largest-Remainder proportional prepack BOM splitting, blind-receiving protection locking NCR claims at $0.00 when physical counts are pending, SAP clipboard sanitization, and macro-safe .xlsm export preserving xl/vbaProject.bin verified with SHA-256 checksums. Built independently on synthetic fixtures; not an employer-deployed system.",
-    "long_description_es": "ClearDock unifica y evoluciona el prototipo previo ACR en una suite offline y determinista con paridad matemática entre Web, Desktop (.NET 9 WPF) y CLI Python. Aplica la regla cardinal de discrepancias (faltantes y sobrantes no se compensan entre materiales), explosión proporcional de curvas BOM por residuo mayor, protección ante montaje a ciegas bloqueando reclamos NCR en $0.00, saneamiento de portapapeles SAP y exportación .xlsm segura para macros con verificación SHA-256 de xl/vbaProject.bin. Desarrollado de forma independiente con datos sintéticos; no es un sistema desplegado por un empleador.",
+    "description": "Independent open-source suite (React 19, .NET 9 WPF, Python CLI) replacing manual row-by-row 3-way cross-checking across Purchase Orders (PO 43), customs invoices (41), and dock QC across 600+ rows using synthetic fixtures.",
+    "description_es": "Suite open-source independiente (React 19, .NET 9 WPF, CLI Python) que reemplaza el cruce manual entre órdenes de compra (PO 43), facturas aduaneras (41) y QC en muelle en planillas de 600+ filas con datos sintéticos.",
+    "long_description": "ClearDock supersedes the earlier ACR prototype to eliminate manual spreadsheet cross-checking across PO 43, nationalization invoice 41, and physical dock QC. Streaming OpenXML ingestion removes legacy 500-row limits (tested past 600+ rows) and catches specific discrepancy classes: Cardinal Discrepancy across SKUs, Revuelto swapped-material pairs, Layout #4 complement rescues, IMP-207 ID corruption, blind-receiving $0.00 NCR locks, and SAP clipboard coercion (1E2 / $-50.00). Exports consolidated AS:AT/AW:AY strips and macro-safe .xlsm files with SHA-256 verification on xl/vbaProject.bin. Targets net9.0 (SDK 9.0.312; .NET 10 LTS retargeting planned). Built independently on synthetic datasets; not deployed by any employer or external organization.",
+    "long_description_es": "ClearDock evoluciona el prototipo ACR para eliminar el cruce manual entre PO 43, factura aduanera 41 y conteo QC en muelle. Su lectura OpenXML en streaming supera el límite previo de 500 filas (probado sobre 600+ filas) y detecta errores concretos: Discrepancia Cardinal entre SKUs, cruces Revuelto, rescate Layout #4, corrupción IMP-207, bloqueo NCR en $0.00 ante montaje a ciegas y coerción SAP (1E2 / $-50.00). Exporta trazas AS:AT/AW:AY y .xlsm con SHA-256 en xl/vbaProject.bin. Compila sobre net9.0 (SDK 9.0.312; migración a .NET 10 LTS planificada). Desarrollado con datos sintéticos; sin adopción externa ni despliegue laboral.",
     "metrics": [
-      "203 xUnit + 55 pytest + Web core deterministic tests",
-      "Cross-edition rule parity (.NET 9 WPF, React 19, Python CLI)",
-      "Macro-safe .xlsm export with SHA-256 VBA binary checks",
-      "GitHub Actions CI + self-contained Windows x64 release"
+      "600+ row streaming capacity; catches Cardinal, Revuelto & SAP coercion errors",
+      "203 xUnit + 55 pytest + Web core parity tests across offline runtimes",
+      "SHA-256 macro preservation on .xlsm exports + blind-receiving $0.00 lock",
+      "Synthetic fixtures only; targets net9.0 (SDK 9.0.312, .NET 10 LTS planned)"
     ],
     "metrics_es": [
-      "203 pruebas xUnit + 55 pytest + suite determinista Web",
-      "Paridad de reglas entre .NET 9 WPF, React 19 y Python CLI",
-      "Exportación .xlsm segura con verificación SHA-256 de VBA",
-      "CI en GitHub Actions y release portable Windows x64"
+      "Capacidad streaming 600+ filas; detecta errores Cardinal, Revuelto y SAP",
+      "203 xUnit + 55 pytest + paridad Web sin conexión ni APIs en ejecución",
+      "Preservación SHA-256 en .xlsm y bloqueo NCR en $0.00 en montaje a ciegas",
+      "Solo datos sintéticos; net9.0 (SDK 9.0.312, migración .NET 10 LTS planificada)"
     ],
     "tags": [
       "C#",
@@ -42,7 +42,7 @@
   },
   {
     "id": "opsflow-360",
-    "featured": true,
+    "featured": false,
     "title": "OpsFlow 360 — 3-Way Logistics & SAP EWM Control Tower",
     "title_es": "OpsFlow 360 — Torre de Control Logística 3-Way y SAP EWM",
     "category": "Operations & ERP",
@@ -82,7 +82,7 @@
   },
   {
     "id": "radar-audit-ledger",
-    "featured": true,
+    "featured": false,
     "title": "RADAR Audit & Ledger — PO Chain & Reception Engine",
     "title_es": "RADAR Audit & Ledger — Auditoría Financiera y Cadenas PO",
     "category": "Operations & ERP",
@@ -130,21 +130,21 @@
     "contextBadge_es": "Open Source · v0.4.0",
     "thumbnail": "/assets/projects/mod-workbench-ide.png",
     "secondaryImage": "/assets/projects/mod-workbench-mcp.png",
-    "description": "Local-first .NET 9 desktop workbench and React/Dockview IDE featuring clean-room Bethesda binary/audio codecs, SQLite WAL/FTS5 with HITL_GUARD triggers, and a 14-tool MCP stdio server.",
-    "description_es": "IDE de escritorio local-first en .NET 9 y React/Dockview con códecs binarios y de audio propios, SQLite WAL/FTS5 con triggers HITL_GUARD y servidor MCP stdio de 14 herramientas.",
-    "long_description": "Built under Clean Architecture in .NET 9 with 40 deterministic xUnit tests, Mod Localization Workbench parses and patches ESP/ESM/ESL TLV records (with bit-for-bit passthrough for untouched records), BSA v104/v105 archives (clean-room LZ4), Papyrus .PEX strings guarded by a 3-tier call-site allowlist, Media Foundation .FUZ/.XWM audio, FOMOD XML, and zero-overwrite DSD JSON packs. Pairs a 7-panel React 18 + Dockview + CodeMirror 6 frontend with SQLite WAL/FTS5 persistence, portable .locdict N1–N6 canon cascades, and bidirectional AI/MCP tooling.",
-    "long_description_es": "Desarrollado bajo Clean Architecture en .NET 9 con 40 pruebas deterministas en xUnit, parsea y parchea registros TLV ESP/ESM/ESL (con passthrough idéntico bit a bit en registros intactos), archivos BSA v104/v105 (LZ4 propio), cadenas Papyrus .PEX protegidas por allowlist de 3 niveles, audio .FUZ/.XWM vía Media Foundation, XML FOMOD y paquetes DSD JSON. Combina un IDE en React 18 + Dockview + CodeMirror 6 con SQLite WAL/FTS5, diccionarios .locdict N1–N6 y servidor MCP de 14 herramientas.",
+    "description": "Local-first .NET 9 + React 18 / Dockview IDE eliminating destructive .ESP overwrites through clean-room binary/audio codecs, SQLite WAL/FTS5 HITL triggers, zero-overwrite DSD packs, and MCP tools.",
+    "description_es": "IDE local-first en .NET 9 y React 18 / Dockview que elimina sobrescrituras destructivas en .ESP mediante códecs binarios/audio propios, SQLite WAL/FTS5 con triggers HITL, paquetes DSD sin sobrescritura y servidor MCP.",
+    "long_description": "Eliminates fragile manual .ESP plugin overwrites that break mod load orders after upstream author updates by emitting zero-overwrite Dynamic String Distributor (DSD) packs and bit-for-bit untouched .ESP passthroughs (identical pre/post SHA-256 digests). Combines Clean Architecture .NET 9 TLV, BSA v104/v105 LZ4, 3-tier call-site-guarded .PEX, and Media Foundation .FUZ/.XWM codecs with a 7-panel React 18 + Dockview + CodeMirror 6 IDE, SQLite WAL/FTS5 HITL_GUARD triggers, .locdict N1–N6 dictionaries, and a 14-tool stdio MCP server. 40 xUnit tests verify round-trips and safety locks. Targets net9.0-windows (SDK 9.0.312; .NET 10 LTS retargeting planned); unsigned Windows x64 release, .dds texture localization remains planned.",
+    "long_description_es": "Evita sobrescribir archivos .ESP al actualizar mods generando paquetes Dynamic String Distributor (DSD) sin sobrescritura y passthrough idéntico bit a bit en registros intactos (SHA-256 idéntico). Combina códecs propios en .NET 9 (TLV, BSA v104/v105 LZ4, .PEX con allowlist de 3 niveles y audio .FUZ/.XWM) con un IDE en React 18 + Dockview + CodeMirror 6, SQLite WAL/FTS5 (HITL_GUARD), diccionarios .locdict N1–N6 y servidor MCP de 14 herramientas. 40 pruebas xUnit. Compila sobre net9.0-windows (SDK 9.0.312; migración .NET 10 LTS planificada); binarios Windows sin firma, texto .dds pendiente.",
     "metrics": [
-      "Clean-room .NET 9 TLV, BSA/LZ4, PEX & FUZ/XWM codecs",
-      "40 deterministic xUnit tests & 3-tier .PEX safety lock",
-      "SQLite WAL + FTS5 + unbypassable HITL_GUARD triggers",
-      "React 18 + Dockview IDE & 14-tool MCP stdio server"
+      "Bit-for-bit untouched .ESP SHA-256 passthrough + zero-overwrite DSD output",
+      "40 xUnit tests covering TLV codecs, 3-tier .PEX locks, audio & MCP stdio",
+      "SQLite WAL + FTS5 with DB-level HITL_GUARD human-review triggers",
+      "Windows x64 (net9.0 / SDK 9.0.312; .NET 10 LTS planned); React 18 + Dockview"
     ],
     "metrics_es": [
-      "Códecs propios en .NET 9 para TLV, BSA/LZ4, PEX y FUZ/XWM",
-      "40 pruebas xUnit y bloqueo de seguridad .PEX en 3 niveles",
-      "SQLite WAL + FTS5 + triggers HITL_GUARD en base de datos",
-      "IDE React 18 + Dockview y servidor MCP stdio de 14 herramientas"
+      "Passthrough .ESP bit a bit (SHA-256 idéntico) + salida DSD sin sobrescritura",
+      "40 pruebas xUnit para TLV, bloqueo .PEX en 3 niveles, audio y MCP stdio",
+      "SQLite WAL + FTS5 con triggers HITL_GUARD de revisión humana",
+      "Windows x64 (net9.0 / SDK 9.0.312; .NET 10 LTS planificado); React 18 + Dockview"
     ],
     "tags": [
       "C#",
@@ -175,16 +175,16 @@
     "long_description": "Lumina isolates system safety rules (L1), domain personas (L2), and grounded retrieval context (L3) to prevent cross-domain context bleed-through. Every request and streaming response chunk passes through deterministic keyword/policy compliance scanners and regex PII redaction (emails, phone numbers, card patterns), backed by Supabase Edge Functions (Deno), FastAPI local development parity, LM Studio connectivity, Prometheus metrics, and pytest + frontend test suites.",
     "long_description_es": "Lumina separa estrictamente las reglas base de seguridad (L1), las personas de dominio (L2) y el contexto recuperado (L3) para evitar contaminación entre dominios. Cada solicitud y fragmento SSE atraviesa escáneres deterministas de cumplimiento y redacción PII con regex (correos, teléfonos, tarjetas), integrando Supabase Edge Functions (Deno), backend FastAPI, LM Studio, métricas Prometheus y suites de pruebas.",
     "metrics": [
-      "L1/L2/L3 tripartite prompt hierarchy & bleed-through guard",
-      "Deterministic policy scanner + regex PII redaction",
-      "Live React frontend on Vercel + Supabase Edge API",
-      "FastAPI parity backend with pytest & Prometheus metrics"
+      "L1/L2/L3 isolation blocks cross-tenant persona and context bleed-through",
+      "Regex PII scrubbing & rule-based policy gating per SSE response chunk",
+      "6 pytest + 3 frontend suites; Vercel React demo + Supabase Deno Edge API",
+      "Rule-based scanner (non-semantic); live LLM requires local LM Studio endpoint"
     ],
     "metrics_es": [
-      "Jerarquía tripartita L1/L2/L3 y detección de bleed-through",
-      "Escáner determinista de políticas y redacción PII por regex",
-      "Frontend en vivo en Vercel + API en Supabase Edge Functions",
-      "Backend FastAPI con pruebas pytest y métricas Prometheus"
+      "Aislamiento L1/L2/L3 bloquea contaminación entre personas y dominios",
+      "Redacción PII regex y bloqueo determinista por fragmento SSE",
+      "6 suites pytest + 3 frontend; demo Vercel + API Supabase Edge Functions",
+      "Escáner por reglas (no semántico); inferencia viva requiere LM Studio local"
     ],
     "tags": [
       "TypeScript",
@@ -203,7 +203,7 @@
   },
   {
     "id": "fulcrum-warehouse-sim",
-    "featured": true,
+    "featured": false,
     "title": "Fulcrum — Discrete-Event Warehouse Optimization",
     "title_es": "Fulcrum — Optimización de Almacenes por Simulación",
     "category": "Operations & ERP",
@@ -212,8 +212,8 @@
     "thumbnail": "/assets/projects/fulcrum-architecture.svg",
     "description": "Simulation-first multi-tier distribution center monorepo pairing a Next.js 14 control tower and TypeScript discrete-event engine with a .NET 9 simulation worker verified by golden-file parity tests.",
     "description_es": "Monorepo orientado a simulación discreta para centros de distribución de alta densidad que combina torre de control Next.js 14 y motor TypeScript con un worker en .NET 9 verificado por golden-files.",
-    "long_description": "Designed under Clean Architecture and DDD, Fulcrum models mixed 6-digit Manipulation Units (MUs), ground-tier draw penalties, box shuffle delays, and forklift lockout contention using an integer virtual clock and seeded PCG-32 PRNG. Keeps pure domain rules isolated in @fulcrum/domain, pairs @fulcrum/sim-engine (TS) with Fulcrum.SimWorker (.NET 9) via golden-fixture byte-identical tests, and persists inventory ledgers with Supabase PostgreSQL Row-Level Security (RLS).",
-    "long_description_es": "Diseñado bajo Clean Architecture y DDD, Fulcrum modela contenedores mixtos (MU), penalizaciones de extracción y contención de montacargas mediante reloj entero virtual y PRNG PCG-32 con semilla. Mantiene las reglas de dominio aisladas en @fulcrum/domain, verifica paridad exacta entre TypeScript y el worker .NET 9 con pruebas golden-file y persiste libros de inventario con Supabase PostgreSQL y RLS.",
+    "long_description": "Designed under Clean Architecture and DDD, Fulcrum models mixed 6-digit Manipulation Units (MUs), ground-tier draw penalties, box shuffle delays, and forklift lockout contention using an integer virtual clock and seeded PCG-32 PRNG. Keeps pure domain rules isolated in @fulcrum/domain, pairs @fulcrum/sim-engine (TS) with Fulcrum.SimWorker (.NET 9 / SDK 9.0.312; .NET 10 LTS retargeting planned) via golden-fixture byte-identical tests, and persists inventory ledgers with Supabase PostgreSQL Row-Level Security (RLS).",
+    "long_description_es": "Diseñado bajo Clean Architecture y DDD, Fulcrum modela contenedores mixtos (MU), penalizaciones de extracción y contención de montacargas mediante reloj entero virtual y PRNG PCG-32 con semilla. Mantiene las reglas de dominio aisladas en @fulcrum/domain, verifica paridad exacta entre TypeScript y el worker .NET 9 (SDK 9.0.312; migración .NET 10 LTS planificada) con pruebas golden-file y persiste libros de inventario con Supabase PostgreSQL y RLS.",
     "metrics": [
       "Dual TypeScript & C# .NET 9 discrete-event sim parity",
       "PCG-32 seeded simulation with golden-fixture xUnit tests",
@@ -242,7 +242,7 @@
   },
   {
     "id": "enterprise-ai-crm",
-    "featured": true,
+    "featured": false,
     "title": "Enterprise AI CRM — Human-in-the-Loop Orchestrator",
     "title_es": "Enterprise AI CRM — Orquestador Human-in-the-Loop",
     "category": "Applied AI & Tooling",
@@ -308,7 +308,7 @@
   },
   {
     "id": "la-mente-del-guerrero",
-    "featured": true,
+    "featured": false,
     "title": "La Mente del Guerrero — Digital Academy, LMS & Commerce",
     "title_es": "La Mente del Guerrero — Academia Digital, LMS y Comercio",
     "category": "Full-Stack & Desktop",

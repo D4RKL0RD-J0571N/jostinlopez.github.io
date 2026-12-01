@@ -11,7 +11,7 @@ Software engineer combining full-stack development (TypeScript, React 19, C#/.NE
 ## Technical Skills
 - **Languages:** TypeScript, C#, Python, JavaScript, SQL, HTML5, CSS3
 - **Frontend & Desktop:** React 19, Next.js 14, Vite, Tailwind CSS 4, WPF / MVVM (.NET 9), Dockview, CodeMirror 6, Tauri v2, PWA
-- **Backend & Persistence:** .NET 9 (Clean Architecture), FastAPI, Express, Node.js, SQLite (WAL / FTS5), PostgreSQL, Supabase RLS, SQLAlchemy, Docker
+- **Backend & Persistence:** .NET 9 (`net9.0`, SDK `9.0.312`; `.NET 10 LTS` retargeting planned), FastAPI, Express, Node.js, SQLite (WAL / FTS5), PostgreSQL, Supabase RLS, SQLAlchemy, Docker
 - **Applied AI & Tooling:** Ollama, LM Studio, MCP (`stdio`), deterministic compliance guardrails, regex PII redaction, HITL workflows, Qdrant, Tree-sitter AST
 - **Data Processing & Testing:** `DocumentFormat.OpenXml`, SheetJS, ExcelJS, JSZip, SHA-256 integrity checks, xUnit, pytest, Vitest, Node test runner, Playwright, GitHub Actions CI
 
@@ -26,8 +26,8 @@ Software engineer combining full-stack development (TypeScript, React 19, C#/.NE
 ### ClearDock — 3-Way Inventory Reconciliation Suite (`v1.0.0`)
 `C#` · `.NET 9 WPF` · `React 19` · `TypeScript` · `OpenXML` · `SheetJS` · `Python CLI` · `xUnit` · `pytest`
 [github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation](https://github.com/D4RKL0RD-J0571N/cleardock-3way-reconciliation)
-- Unified Web, Desktop (`.NET 9` WPF), and Python CLI editions under shared deterministic business rules reconciling PO 43, customs invoice 41, and dock QC using synthetic demo fixtures (independent open-source project superseding `ACR`, not employer-deployed).
-- Implemented Cardinal Discrepancy accounting, Largest-Remainder BOM splitting, blind-receiving NCR protection, SAP clipboard sanitization, and SHA-256 verified macro-safe `.xlsm` export (`203` xUnit + `55` pytest + Web core tests; GitHub Actions CI).
+- Unified Web, Desktop (`.NET 9` WPF), and Python CLI editions under shared deterministic rules reconciling `PO 43`, customs invoice `41`, and dock QC past `600+` streaming OpenXML rows on synthetic fixtures (superseding `ACR`, not employer-deployed).
+- Caught `Cardinal Discrepancy`, `Revuelto` swap, `Layout #4`, `IMP-207`, and SAP clipboard coercion failures, enforced blind-receiving `$0.00` NCR locks and Largest-Remainder BOM splitting, and preserved `.xlsm` VBA binaries via SHA-256 (`203` xUnit + `55` pytest + Web tests).
 
 ### Lumina — Context-Aware AI Orchestration & Compliance Engine
 `TypeScript` · `React` · `Supabase Edge Functions (Deno)` · `FastAPI` · `LM Studio` · `Docker` · `Prometheus`

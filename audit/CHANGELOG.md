@@ -217,3 +217,17 @@
 **Why:** Align the public portfolio and CV materials with actual verified engineering work and real paid roles, eliminate exaggerated titles and placeholder assets, and improve recruiter clarity and bundle performance.
 **Trade-offs:** Removed `gallery` from default `sectionOrder` while keeping legacy context/schema compatibility so existing CMS features and validation tests remain intact.
 **Risks:** None; verified via `npm run lint`, `npx vitest run`, `npm run build`, and headless Chrome Playwright checks.
+
+---
+
+### 2026-12-01 14:21 — V3-002 Align 3-Flagship Curation, Operational Scope & Runtime Docs
+**Role:** ARCHITECT / BUILDER
+**Files changed:**
+- `README.md`, `ACTIVE.md`, `specs/PORTFOLIO_V3_REFACTOR.md`, `audit/CHANGELOG.md`
+- `src/data/projects.json`, `src/components/Projects.jsx`, `src/context/ContentContext.jsx`, `src/locales/en/common.json`, `src/App.test.jsx`
+- `public/resume.md`, `public/resume.pdf`, `public/resume-software-ai.pdf`, `public/resume-operations-erp.pdf`
+
+**What:** Curated `src/data/projects.json` to feature strictly the three flagship projects aligned with the GitHub profile (`ClearDock`, `Mod Localization Workbench`, `Lumina`) while moving the other seven repositories into `Additional Engineering Repositories`, updated `Projects.jsx` to render a balanced 3-column desktop row, bumped `CONTENT_SCHEMA_VERSION` in `ContentContext.jsx` to invalidate stale pre-V3.1 `localStorage` caches, replaced stale V2.5/React 18 copy in `README.md`, enriched verified workflow capacity (`600+` streaming rows) and caught failure modes, and explicitly documented `.NET 9` (`net9.0`, SDK `9.0.312`; `.NET 10 LTS` retargeting planned).
+**Why:** Eliminate portfolio-vs-GitHub flagship drift, fix outdated `README.md` stack metadata, address `.NET 9` STS end-of-support transparently, and emphasize measurable operational outcomes alongside test coverage.
+**Trade-offs:** Added a lightweight `portfolio_content_version` seed guard in `localStorage` rather than forcibly wiping CMS state on every load, preserving post-V3.1 edits while resetting older cached copies.
+**Risks:** None; verified after final edits with `npm run lint`, `npx vitest run` (from canonical uppercase `D:/`), `npm run build`, and Playwright browser checks.

@@ -41,3 +41,4 @@ Following a full audit of `jostinlopez.github.io` against live GitHub repositori
 - [x] `npm run lint`, `npx vitest run`, and `npm run build` (without >500KB main bundle warning) all pass cleanly.
 - [x] `public/resume.pdf`, `public/resume-software-ai.pdf`, `public/resume-operations-erp.pdf`, and `public/resume.md` generated and visually verified.
 - [x] Updated `audit/DECISIONS.md` (ADR-003), `tasks/ACTIVE.md`, `tasks/BACKLOG.md`, and `audit/CHANGELOG.md`.
+- [x] **V3.1 Alignment Update:** Narrowed `"featured": true` in `src/data/projects.json` exclusively to the 3 GitHub flagships (`ClearDock`, `Mod Localization Workbench`, `Lumina`), updated `README.md` to match React 19.2 / Vite 7.2 / Vercel, added explicit `.NET 9` (`net9.0`, SDK `9.0.312`; `.NET 10 LTS` retargeting planned) disclosure, and bumped `CONTENT_SCHEMA_VERSION` in `ContentContext.jsx`.

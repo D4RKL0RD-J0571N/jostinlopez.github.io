@@ -57,7 +57,7 @@
     },
     "projects": {
         "heading": "Selected Engineering Projects",
-        "subtitle": "Production-structured open-source repositories with automated tests, CI workflows, and clean domain separation.",
+        "subtitle": "Modular open-source repositories with automated tests, CI workflows, and explicit architectural boundaries.",
         "additionalHeading": "Additional Engineering Repositories",
         "categories": {
             "all": "All",

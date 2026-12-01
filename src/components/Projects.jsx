@@ -189,15 +189,25 @@ export default function Projects() {
                     ))}
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                    {featured.map((project) => (
-                        <FeaturedProjectCard
-                            key={project.id}
-                            project={project}
-                            onSelect={setSelectedProject}
-                        />
-                    ))}
-                </div>
+                {featured.length > 0 && (
+                    <div
+                        className={`grid gap-6 ${
+                            featured.length === 1
+                                ? 'grid-cols-1 max-w-2xl'
+                                : featured.length === 2
+                                    ? 'md:grid-cols-2'
+                                    : 'md:grid-cols-2 lg:grid-cols-3'
+                        }`}
+                    >
+                        {featured.map((project) => (
+                            <FeaturedProjectCard
+                                key={project.id}
+                                project={project}
+                                onSelect={setSelectedProject}
+                            />
+                        ))}
+                    </div>
+                )}
 
                 {others.length > 0 && (
                     <div className="mt-14">
