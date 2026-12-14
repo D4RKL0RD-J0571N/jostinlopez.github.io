@@ -15,7 +15,7 @@ describe('Portfolio Application & Localization', () => {
     it('renders the hero identity and primary actions', () => {
         render(<App />);
         expect(screen.getAllByText('Jostin López').length).toBeGreaterThan(0);
-        expect(screen.getByText('Software & Operations Automation Engineer')).toBeInTheDocument();
+        expect(screen.getByText('Software Developer · Full-Stack, .NET & Applied AI')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Explore Projects/i })).toBeInTheDocument();
     });
 
@@ -23,7 +23,7 @@ describe('Portfolio Application & Localization', () => {
         render(<App />);
         const langButtons = screen.getAllByRole('button', { name: /Switch language/i });
         fireEvent.click(langButtons[0]);
-        expect(await screen.findByText('Ingeniero de Software y Automatización Operativa')).toBeInTheDocument();
+        expect(await screen.findByText('Desarrollador de Software · Full-Stack, .NET e IA Aplicada')).toBeInTheDocument();
     });
 
     it('renders the three curated flagship projects even when stale pre-v3.1 storage exists', async () => {
